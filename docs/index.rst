@@ -1,5 +1,5 @@
 Welcome to the rendercanvasdawn docs!
-=================================
+=====================================
 
 .. automodule:: rendercanvasdawn
 
