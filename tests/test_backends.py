@@ -8,7 +8,7 @@ Test basic validity of the backends.
 import os
 import ast
 
-import rendercanvas
+import rendercanvasdawn
 from testutils import run_tests
 
 
@@ -17,7 +17,7 @@ from testutils import run_tests
 
 def get_ref_rc_methods(what):
     """Get the reference rc-methods from the respective Python objects."""
-    cls = getattr(rendercanvas, "Base" + what)
+    cls = getattr(rendercanvasdawn, "Base" + what)
     rc_methods = set()
     for name in cls.__dict__:
         if name.startswith("_rc_"):
@@ -32,7 +32,7 @@ class Module:
         self.name = name
 
         self.filename = os.path.abspath(
-            os.path.join(rendercanvas.__file__, "..", self.name + ".py")
+            os.path.join(rendercanvasdawn.__file__, "..", self.name + ".py")
         )
         with open(self.filename, "rb") as f:
             self.source = f.read().decode()
@@ -143,7 +143,7 @@ def test_meta():
     # Test that all backends are represented in the test.
     all_test_names = set(name for name in globals() if name.startswith("test_"))
 
-    dirname = os.path.abspath(os.path.join(rendercanvas.__file__, ".."))
+    dirname = os.path.abspath(os.path.join(rendercanvasdawn.__file__, ".."))
     all_modules = set(name for name in os.listdir(dirname) if name.endswith(".py"))
 
     for fname in all_modules:

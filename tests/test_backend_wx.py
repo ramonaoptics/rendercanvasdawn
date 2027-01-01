@@ -18,9 +18,9 @@ if not (__name__ == "__main__" or any(__name__ in a for a in sys.argv)):
 
 
 import wx
-from rendercanvas.base import BaseRenderCanvas, WrapperRenderCanvas
-from rendercanvas.wx import RenderCanvas, RenderWidget, loop
-from rendercanvas.wx import WxRenderWidget, WxRenderCanvas
+from rendercanvasdawn.base import BaseRenderCanvas, WrapperRenderCanvas
+from rendercanvasdawn.wx import RenderCanvas, RenderWidget, loop
+from rendercanvasdawn.wx import WxRenderWidget, WxRenderCanvas
 
 
 def test_is_canvas_classes():

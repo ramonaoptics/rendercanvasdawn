@@ -12,7 +12,7 @@ or the delivery of events) are easily felt as lag.
 """
 
 import numpy as np
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 
 
 canvas = RenderCanvas(present_method=None, update_mode="continuous")

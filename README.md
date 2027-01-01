@@ -1,11 +1,27 @@
-[![CI](https://github.com/pygfx/rendercanvas/workflows/CI/badge.svg)](https://github.com/pygfx/rendercanvas/actions)
-[![Documentation Status](https://readthedocs.org/projects/rendercanvas/badge/?version=stable)](https://rendercanvas.readthedocs.io)
-[![PyPI version](https://badge.fury.io/py/rendercanvas.svg)](https://badge.fury.io/py/rendercanvas)
+# rendercanvasdawn
+
+`rendercanvasdawn` is a fork of [rendercanvas](https://github.com/pygfx/rendercanvas) that runs on
+[Dawn](https://dawn.googlesource.com/dawn), Google's WebGPU implementation,
+through [wgpudawn](https://github.com/hmaarrfk/wgpudawn) instead of wgpu-py.
+All credit for the design and nearly all of the code goes to the authors of
+rendercanvas.
+
+* The API is that of rendercanvas; only the name of the package differs:
+  `import rendercanvasdawn`. Its [documentation](https://rendercanvas.readthedocs.io) applies.
+* It can be installed next to `rendercanvas`: the two share no modules.
+* It is one of four packages that are made to be used together: `wgpudawn`,
+  `rendercanvasdawn`, `pygfxdawn` and `fastplotlibdawn`. Do not mix them with
+  objects from `wgpu`, `rendercanvas`, `pygfx` or `fastplotlib`.
+* It needs Python 3.14 or newer.
+
+The rest of this page is the README of rendercanvas, with the names changed.
+
+---
+
 [![EffVer Versioning](https://img.shields.io/badge/version_scheme-EffVer-0097a7)](https://jacobtomlinson.dev/effver)
-[![Zenodo badge](https://zenodo.org/badge/DOI/10.5281/zenodo.18922945.svg)](https://doi.org/10.5281/zenodo.18922945)
 
 
-<h1 align="center"><img src="https://github.com/user-attachments/assets/74ddfc1e-03ae-4965-afe9-8697ec4614b5" height="128"><br>rendercanvas</h1>
+<h1 align="center"><img src="https://github.com/user-attachments/assets/74ddfc1e-03ae-4965-afe9-8697ec4614b5" height="128"><br>rendercanvasdawn</h1>
 
 One canvas API, multiple backends 🚀
 
@@ -57,12 +73,12 @@ In addition to the GUI libraries mentioned above, the following event loops are 
 ## Installation
 
 ```
-pip install rendercanvas
+pip install rendercanvasdawn
 ```
 
 To have at least one backend, we recommend:
 ```
-pip install rendercanvas glfw
+pip install rendercanvasdawn glfw
 ```
 
 ## Usage
@@ -72,7 +88,7 @@ Also see the [online documentation](https://rendercanvas.readthedocs.io) and the
 A minimal example that renders noise:
 ```py
 import numpy as np
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 
 canvas = RenderCanvas(update_mode="continuous")
 context = canvas.get_bitmap_context()
@@ -90,8 +106,8 @@ loop.run()
 
 Run wgpu visualizations:
 ```py
-from rendercanvas.auto import RenderCanvas, loop
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.auto import RenderCanvas, loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 canvas = RenderCanvas(
@@ -106,7 +122,7 @@ loop.run()
 Embed in a Qt application:
 ```py
 from PySide6 import QtWidgets
-from rendercanvas.qt import QRenderWidget
+from rendercanvasdawn.qt import QRenderWidget
 
 
 class Main(QtWidgets.QWidget):
@@ -142,7 +158,7 @@ See the [contribution guide](CONTRIBUTING.md).
 ### Development install
 
 * Clone the repo.
-* Install `rendercanvas` and developer deps using `pip install -e .[dev]`.
+* Install `rendercanvasdawn` and developer deps using `pip install -e .[dev]`.
 
 ### Quick tips
 

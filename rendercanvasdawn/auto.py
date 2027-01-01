@@ -46,7 +46,7 @@ def select_backend():
 
     # Always report failed backends, because we only try them when it looks like we can.
     if failed_backends:
-        msg = "rendercanvas could not load some backends:"
+        msg = "rendercanvasdawn could not load some backends:"
         for key, val in failed_backends.items():
             msg += f"\n{key}: {val}"
         logger.warning(msg)

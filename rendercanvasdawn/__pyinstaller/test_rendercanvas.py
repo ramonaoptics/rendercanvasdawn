@@ -3,7 +3,7 @@ script = """
 import sys
 import importlib
 
-from rendercanvas.auto import RenderCanvas
+from rendercanvasdawn.auto import RenderCanvas
 
 if "glfw" not in RenderCanvas.__name__.lower():
     raise RuntimeError(f"Expected a glfw canvas, got {RenderCanvas.__name__}")
@@ -11,8 +11,8 @@ if "glfw" not in RenderCanvas.__name__.lower():
 # The test part
 if "is_test" in sys.argv:
     included_modules = [
-        "rendercanvas.glfw",
-        "rendercanvas.offscreen",
+        "rendercanvasdawn.glfw",
+        "rendercanvasdawn.offscreen",
         "glfw",
         "asyncio"
     ]
@@ -43,7 +43,7 @@ import sys
 import importlib
 
 import PySide6
-from rendercanvas.qt import RenderCanvas
+from rendercanvasdawn.qt import RenderCanvas
 
 assert "qt" in RenderCanvas.__name__.lower()
 """

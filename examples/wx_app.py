@@ -8,9 +8,9 @@ An example demonstrating a wx app with a wgpu viz inside.
 import time
 
 import wx
-from rendercanvas.wx import RenderWidget
+from rendercanvasdawn.wx import RenderWidget
 
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 class Example(wx.Frame):

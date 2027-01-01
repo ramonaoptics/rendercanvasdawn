@@ -14,9 +14,9 @@ A nice demo, and very convenient to test the different backends.
 
 import time
 
-from rendercanvas.auto import RenderCanvas, loop
-from rendercanvas.utils.cube import setup_drawing_sync
-import rendercanvas
+from rendercanvasdawn.auto import RenderCanvas, loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
+import rendercanvasdawn
 
 
 canvas = RenderCanvas(
@@ -58,7 +58,7 @@ def process_event(event):
             print(f"Drew {i} frames in 2s.")
         elif event["key"] == "c":
             # Swap cursor
-            shapes = list(rendercanvas.CursorShape)
+            shapes = list(rendercanvasdawn.CursorShape)
             cursor_index += 1
             if cursor_index >= len(shapes):
                 cursor_index = 0

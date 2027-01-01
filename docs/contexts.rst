@@ -7,9 +7,9 @@ heavily inspired by the ``<canvas>`` and its contexts in the browser.
 
 **Available context classes**
 
-* The :class:`~rendercanvas.contexts.BaseContext` exposes the common API.
-* The :class:`~rendercanvas.contexts.BitmapContext` exposes an API that takes image bitmaps in RAM.
-* The :class:`~rendercanvas.contexts.WgpuContext` exposes an API that provides image textures on the GPU to render to.
+* The :class:`~rendercanvasdawn.contexts.BaseContext` exposes the common API.
+* The :class:`~rendercanvasdawn.contexts.BitmapContext` exposes an API that takes image bitmaps in RAM.
+* The :class:`~rendercanvasdawn.contexts.WgpuContext` exposes an API that provides image textures on the GPU to render to.
 
 **Getting a context**
 
@@ -36,11 +36,11 @@ way your code will not break if the internal interface between the context
 and the canvas is changed.
 
 
-.. autoclass:: rendercanvas.contexts.BaseContext
+.. autoclass:: rendercanvasdawn.contexts.BaseContext
     :members:
 
-.. autoclass:: rendercanvas.contexts.BitmapContext
+.. autoclass:: rendercanvasdawn.contexts.BitmapContext
     :members:
 
-.. autoclass:: rendercanvas.contexts.WgpuContext
+.. autoclass:: rendercanvasdawn.contexts.WgpuContext
     :members:

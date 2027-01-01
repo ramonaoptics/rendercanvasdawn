@@ -7,7 +7,7 @@ happens via asyncadapter.Task.
 import time
 
 import asyncio
-from rendercanvas.utils import asyncadapter
+from rendercanvasdawn.utils import asyncadapter
 
 
 def test_sleep():

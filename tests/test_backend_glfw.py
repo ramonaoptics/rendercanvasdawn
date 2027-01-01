@@ -27,8 +27,8 @@ if not can_use_glfw:
 import glfw
 
 
-from rendercanvas.base import BaseRenderCanvas, BaseCanvasGroup
-from rendercanvas.glfw import RenderCanvas, GlfwRenderCanvas, loop
+from rendercanvasdawn.base import BaseRenderCanvas, BaseCanvasGroup
+from rendercanvasdawn.glfw import RenderCanvas, GlfwRenderCanvas, loop
 
 
 # ----- A fresh canvas class and loop, for use in these tests
@@ -100,7 +100,7 @@ def test_glfw_canvas_render():
     if not can_use_wgpu_lib:
         pytest.skip("Skipping tests that needs the wgpu lib")
 
-    import wgpu
+    import wgpudawn as wgpu
 
     aio_loop = asyncio.new_event_loop()
     loop_task = aio_loop.create_task(loop.run_async())

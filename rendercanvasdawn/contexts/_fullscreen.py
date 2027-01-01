@@ -1,4 +1,4 @@
-import wgpu
+import wgpudawn as wgpu
 
 # Note: we can now use numpy here too, which may make things a bit easier. On the other hand, this works now.
 

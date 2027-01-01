@@ -43,10 +43,10 @@ if QtWidgets is None:
     raise RuntimeError("No Qt lib found!")
 
 
-from rendercanvas.base import BaseRenderCanvas, WrapperRenderCanvas
-from rendercanvas.contexts.wgpucontext import WgpuContextToScreen
-from rendercanvas.qt import RenderCanvas, RenderWidget, loop
-from rendercanvas.qt import QRenderWidget, QRenderCanvas
+from rendercanvasdawn.base import BaseRenderCanvas, WrapperRenderCanvas
+from rendercanvasdawn.contexts.wgpucontext import WgpuContextToScreen
+from rendercanvasdawn.qt import RenderCanvas, RenderWidget, loop
+from rendercanvasdawn.qt import QRenderWidget, QRenderCanvas
 
 
 def test_is_canvas_classes():
@@ -74,11 +74,11 @@ def test_backend_qt(func):
 def test_backend_qt_present_to_screen():
     # Render with present_method 'screen'. Unlike the default ('bitmap'), this
     # exercises the code to obtain a native surface, and on Wayland the code to
-    # get the wl_display that Qt is connected to. See rendercanvas.qt.
+    # get the wl_display that Qt is connected to. See rendercanvasdawn.qt.
     if not can_use_wgpu_lib:
         pytest.skip("Skipping tests that needs the wgpu lib")
 
-    import wgpu
+    import wgpudawn as wgpu
 
     canvas = RenderCanvas(size=(640, 480), present_method="screen")
 

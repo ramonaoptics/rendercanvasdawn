@@ -3,13 +3,13 @@ Test the base canvas class.
 """
 
 import numpy as np
-import rendercanvas
+import rendercanvasdawn
 from testutils import run_tests, can_use_wgpu_lib
 from pytest import mark
 
 
 def test_base_canvas_context():
-    assert hasattr(rendercanvas.BaseRenderCanvas, "get_context")
+    assert hasattr(rendercanvasdawn.BaseRenderCanvas, "get_context")
 
 
 class StubContext:
@@ -17,11 +17,11 @@ class StubContext:
         return {"method": "skip"}
 
 
-class SomeCanvasGroup(rendercanvas.base.BaseCanvasGroup):
+class SomeCanvasGroup(rendercanvasdawn.base.BaseCanvasGroup):
     pass
 
 
-class CanvasThatRaisesErrorsDuringDrawing(rendercanvas.base.BaseRenderCanvas):
+class CanvasThatRaisesErrorsDuringDrawing(rendercanvasdawn.base.BaseRenderCanvas):
     _rc_canvas_group = SomeCanvasGroup(None)
 
     def __init__(self):
@@ -85,7 +85,7 @@ def test_canvas_logging(caplog):
     assert text.count("intended-fail") == 4
 
 
-class MyOffscreenCanvas(rendercanvas.BaseRenderCanvas):
+class MyOffscreenCanvas(rendercanvasdawn.BaseRenderCanvas):
     def __init__(self):
         super().__init__()
         self.frame_count = 0
@@ -108,7 +108,7 @@ def test_run_bare_canvas():
 
     # This is (more or less) the equivalent of:
     #
-    #     from rendercanvas.auto import RenderCanvas, loop
+    #     from rendercanvasdawn.auto import RenderCanvas, loop
     #     canvas = RenderCanvas()
     #     loop.run()
     #
@@ -120,7 +120,7 @@ def test_run_bare_canvas():
 
 @mark.skipif(not can_use_wgpu_lib, reason="Needs wgpu lib")
 def test_simple_offscreen_canvas():
-    import wgpu
+    import wgpudawn as wgpu
 
     canvas = MyOffscreenCanvas()
     device = wgpu.gpu.request_adapter_sync().request_device_sync()
@@ -187,7 +187,7 @@ def test_simple_offscreen_canvas():
 
 
 def test_canvas_base_events():
-    c = rendercanvas.BaseRenderCanvas()
+    c = rendercanvasdawn.BaseRenderCanvas()
 
     # We test events extensively in another test module. This is just
     # to make sure that events are working for the base canvas.

@@ -60,7 +60,7 @@ if libname:
 
 else:
     raise ImportError(
-        "Before importing rendercanvas.qt, import one of PySide6/PySide2/PyQt6/PyQt5 to select a Qt toolkit."
+        "Before importing rendercanvasdawn.qt, import one of PySide6/PySide2/PyQt6/PyQt5 to select a Qt toolkit."
     )
 
 
@@ -68,7 +68,7 @@ def check_qt_libname(expected_libname):
     """Little helper for the qt backends that represent a specific qt lib."""
     if expected_libname != libname:
         raise RuntimeError(
-            f"Failed to load rendercanvas.qt with {expected_libname}, because rendercanvas.qt is already loaded with {libname}."
+            f"Failed to load rendercanvasdawn.qt with {expected_libname}, because rendercanvasdawn.qt is already loaded with {libname}."
         )
 
 
@@ -584,7 +584,7 @@ class QRenderWidget(BaseRenderCanvas, QtWidgets.QWidget):
         else:
             self.setCursor(cursor_flag)
 
-    # %% Turn Qt events into rendercanvas events
+    # %% Turn Qt events into rendercanvasdawn events
 
     def _key_event(self, event_type, event):
         modifiers = tuple(

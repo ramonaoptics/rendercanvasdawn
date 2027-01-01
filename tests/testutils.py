@@ -78,7 +78,7 @@ def run_tests(scope):
 def get_default_adapter_summary():
     """Get description of adapter, or None when no adapter is available."""
     try:
-        import wgpu
+        import wgpudawn as wgpu
     except ImportError:
         return None  # wgpu not installed
     try:

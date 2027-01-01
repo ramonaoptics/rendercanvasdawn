@@ -1,12 +1,12 @@
 """
 A wgpu example showing a rotating cube. Provides ``setup_drawing_sync()`` and
-``setup_drawing_async()`` that can be used in examples with rendercanvas.
+``setup_drawing_async()`` that can be used in examples with rendercanvasdawn.
 """
 
 import time
 from typing import Callable
 
-import wgpu
+import wgpudawn as wgpu
 import numpy as np
 
 

@@ -1,5 +1,5 @@
 ``utils.cube``
 ==========================
 
-.. automodule:: rendercanvas.utils.cube
+.. automodule:: rendercanvasdawn.utils.cube
     :members:

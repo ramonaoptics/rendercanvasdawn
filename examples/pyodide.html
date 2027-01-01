@@ -17,7 +17,7 @@
     </p>
     <p>
         This example is standalone (can be opened in the browser with a server).
-        To run this with the development version of rendercanvas, run the
+        To run this with the development version of rendercanvasdawn, run the
         <i>serve_browser_examples.py</i> script and select the example from
         there.
     </p>
@@ -29,7 +29,7 @@
     <script type="text/javascript">
         async function main() {
             pythonCode = `
-                from rendercanvas.auto import RenderCanvas, loop
+                from rendercanvasdawn.auto import RenderCanvas, loop
                 import numpy as np
                 from js import document
 
@@ -69,7 +69,7 @@
             await pyodide.loadPackage("micropip");
             const micropip = pyodide.pyimport("micropip");
             await micropip.install('numpy');
-            await micropip.install("rendercanvas");
+            await micropip.install("rendercanvasdawn");
 
             // Run the Python code async
             pyodide.runPythonAsync(pythonCode);

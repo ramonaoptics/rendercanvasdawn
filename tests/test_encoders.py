@@ -1,7 +1,7 @@
 """Test the jpeg and png encoders for the remote backends."""
 
-from rendercanvas.core import encoders
-from rendercanvas.core.encoders import encode_array, encode_jpeg, encode_png
+from rendercanvasdawn.core import encoders
+from rendercanvasdawn.core.encoders import encode_array, encode_jpeg, encode_png
 from testutils import run_tests
 import pytest
 import numpy as np

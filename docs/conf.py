@@ -49,16 +49,16 @@ sys.modules["IPython.display"] = FakeModule
 
 
 # Load wgpu so autodoc can query docstrings
-import rendercanvas  # noqa: E402
-import rendercanvas.stub  # noqa: E402 - we use the stub backend to generate docs
+import rendercanvasdawn  # noqa: E402
+import rendercanvasdawn.stub  # noqa: E402 - we use the stub backend to generate docs
 
 
 # -- Project information -----------------------------------------------------
 
-project = "rendercanvas"
-copyright = "2020-2026, rendercanvas developers"
+project = "rendercanvasdawn"
+copyright = "2020-2026, rendercanvasdawn developers"
 author = "Almar Klein, Korijn van Golen"
-release = rendercanvas.__version__
+release = rendercanvasdawn.__version__
 
 
 # -- General configuration ---------------------------------------------------
@@ -91,10 +91,10 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 master_doc = "index"
 
 
-# -- Build wheel so Pyodide examples can use exactly this version of rendercanvas -----------------------------------------------------
+# -- Build wheel so Pyodide examples can use exactly this version of rendercanvasdawn -----------------------------------------------------
 
-short_version = ".".join(str(i) for i in rendercanvas.version_info[:3])
-wheel_name = f"rendercanvas-{short_version}-py3-none-any.whl"
+short_version = ".".join(str(i) for i in rendercanvasdawn.version_info[:3])
+wheel_name = f"rendercanvasdawn-{short_version}-py3-none-any.whl"
 
 # Build the wheel
 toml_filename = os.path.join(ROOT_DIR, "pyproject.toml")
@@ -162,7 +162,7 @@ def add_files_to_run_pyodide_examples(app, exception):
         os.path.join(ROOT_DIR, "docs", "static", "_pyodide_iframe.html"), "rb"
     ) as f:
         html = f.read().decode()
-    html = html.replace('"rendercanvas"', f'"../_static/{wheel_name}"')
+    html = html.replace('"rendercanvasdawn"', f'"../_static/{wheel_name}"')
     with open(os.path.join(gallery_build_dir, "pyodide.html"), "wb") as f:
         f.write(html.encode())
 
@@ -181,7 +181,7 @@ suppress_warnings = ["config.cache"]
 sphinx_gallery_conf = {
     "gallery_dirs": "gallery",
     "backreferences_dir": "gallery/backreferences",
-    "doc_module": ("rendercanvas",),
+    "doc_module": ("rendercanvasdawn",),
     # "image_scrapers": (),
     "remove_config_comments": True,
     "examples_dirs": "../examples/",

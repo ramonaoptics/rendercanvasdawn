@@ -2,9 +2,9 @@
 Tests for the trio loop. We use the offscreem canvas to test it with.
 """
 
-from rendercanvas.base import BaseCanvasGroup
-from rendercanvas.trio import loop
-from rendercanvas.offscreen import RenderCanvas
+from rendercanvasdawn.base import BaseCanvasGroup
+from rendercanvasdawn.trio import loop
+from rendercanvasdawn.offscreen import RenderCanvas
 
 import pytest
 from testutils import run_tests

@@ -15,8 +15,8 @@ You can now run this like any AGI app, e.g. with uvicorn:
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
-from rendercanvas.http import RenderCanvas, asgi
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.http import RenderCanvas, asgi
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 # FastAPI code
@@ -34,7 +34,7 @@ async def home():
         </head>
         <body>
             <h1>Hello world</h1>
-            <p>Head over to the <a href='rc/'>rendercanvas client<a></p>
+            <p>Head over to the <a href='rc/'>rendercanvasdawn client<a></p>
         </body>
     </html>
     """
@@ -49,5 +49,5 @@ draw_frame = setup_drawing_sync(canvas)
 canvas.request_draw(draw_frame)
 
 
-# Mount rendercanvas in the app
+# Mount rendercanvasdawn in the app
 app.mount("/rc", asgi)

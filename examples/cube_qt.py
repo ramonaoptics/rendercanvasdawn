@@ -11,7 +11,7 @@ Works with either PySide6, PyQt6, PyQt5 or PySide2.
 
 import importlib
 
-# The `rendercanvas.qt` module checks what Qt libs is imported, so we need to import that first.
+# The `rendercanvasdawn.qt` module checks what Qt libs is imported, so we need to import that first.
 # For the sake of making this example Just Work, we try multiple Qt libs
 for lib in ("PySide6", "PyQt6", "PySide2", "PyQt5"):
     try:
@@ -21,8 +21,8 @@ for lib in ("PySide6", "PyQt6", "PySide2", "PyQt5"):
         pass
 
 
-from rendercanvas.qt import RenderCanvas, loop
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.qt import RenderCanvas, loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 canvas = RenderCanvas(title=f"The wgpu cube example on {lib}", update_mode="continuous")

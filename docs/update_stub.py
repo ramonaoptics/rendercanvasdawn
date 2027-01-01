@@ -9,8 +9,8 @@ import os
 import sys
 from pathlib import Path
 
-from rendercanvas import stub
-from rendercanvas.base import (
+from rendercanvasdawn import stub
+from rendercanvasdawn.base import (
     BaseCanvasGroup,
     BaseLoop,
     BaseRenderCanvas,

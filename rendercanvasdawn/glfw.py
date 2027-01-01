@@ -22,7 +22,7 @@ from .core.coreutils import weakbind
 # Make sure that glfw is new enough
 glfw_version_info = tuple(int(i) for i in glfw.__version__.split(".")[:2])
 if glfw_version_info < (1, 9):
-    raise ImportError("rendercanvas requires glfw 1.9 or higher.")
+    raise ImportError("rendercanvasdawn requires glfw 1.9 or higher.")
 
 # Some glfw functions are not always available
 set_window_content_scale_callback = lambda *args: None
@@ -402,7 +402,7 @@ class GlfwRenderCanvas(BaseRenderCanvas):
 
         glfw.set_cursor(self._window, self._cursor_object)
 
-    # %% Turn glfw events into rendercanvas events
+    # %% Turn glfw events into rendercanvasdawn events
 
     def _on_pixelratio_change(self, *args):
         if self._changing_pixel_ratio:

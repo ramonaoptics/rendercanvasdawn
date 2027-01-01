@@ -7,8 +7,8 @@ Run a wgpu example on an automatically selected backend.
 
 # run_example = true
 
-from rendercanvas.auto import RenderCanvas, loop
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.auto import RenderCanvas, loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 canvas = RenderCanvas(
     title="The wgpu cube example on $backend", update_mode="continuous"

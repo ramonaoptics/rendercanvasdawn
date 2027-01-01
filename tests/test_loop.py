@@ -14,17 +14,17 @@ import gc
 import time
 import asyncio
 
-from rendercanvas.base import BaseCanvasGroup, BaseRenderCanvas
-from rendercanvas.asyncio import AsyncioLoop
-from rendercanvas.trio import TrioLoop
-from rendercanvas.raw import RawLoop
+from rendercanvasdawn.base import BaseCanvasGroup, BaseRenderCanvas
+from rendercanvasdawn.asyncio import AsyncioLoop
+from rendercanvasdawn.trio import TrioLoop
+from rendercanvasdawn.raw import RawLoop
 
 
-from rendercanvas.utils.asyncs import (
+from rendercanvasdawn.utils.asyncs import (
     detect_current_async_lib,
     detect_current_call_soon_threadsafe,
 )
-from rendercanvas.utils.asyncs import sleep as async_sleep
+from rendercanvasdawn.utils.asyncs import sleep as async_sleep
 from testutils import run_tests
 import trio
 
@@ -420,7 +420,7 @@ def test_loop_detection(SomeLoop):
 
     for key, val in names:
         print(key, val)
-        assert val == "rendercanvas.utils.asyncadapter"
+        assert val == "rendercanvasdawn.utils.asyncadapter"
 
     for key, val in methods:
         print(key, val)

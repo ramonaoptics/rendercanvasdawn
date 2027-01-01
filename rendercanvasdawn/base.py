@@ -542,7 +542,7 @@ class BaseRenderCanvas:
         This should be called inside the backend's native 'paint event' a.k.a. 'animation frame'.
         From a scheduling perspective, when this is called, a frame is 'consumed' by the backend.
 
-        Errors are logged to the "rendercanvas" logger.
+        Errors are logged to the "rendercanvasdawn" logger.
         """
         if self._present_to_screen:
             self._draw_and_present(force_sync=True)
@@ -790,7 +790,7 @@ class BaseRenderCanvas:
     def set_cursor(self, cursor: CursorShapeEnum) -> None:
         """Set the cursor shape for the mouse pointer.
 
-        See :obj:`rendercanvas.CursorShape`:
+        See :obj:`rendercanvasdawn.CursorShape`:
         """
         if cursor is None:
             cursor = "default"
@@ -809,7 +809,7 @@ class BaseRenderCanvas:
         """Process native events.
 
         This method is called by the base class before each draw to move
-        GUI events into the rendercanvas event system.
+        GUI events into the rendercanvasdawn event system.
 
         In some cases one can naturally assume that the 'native' backend is running
         and events are already processed. E.g. when in a notebook-like env.

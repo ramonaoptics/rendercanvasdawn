@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 from testutils import can_use_wgpu_lib
 
-from rendercanvas.utils.asyncs import sleep as async_sleep
+from rendercanvasdawn.utils.asyncs import sleep as async_sleep
 
 # A list of generic backend test functions
 BACKEND_TEST_FUNCS = []
@@ -504,7 +504,7 @@ def backend_render_wgpu(RenderCanvas: type, loop, helper: NativeHelper):
     if not can_use_wgpu_lib:
         pytest.skip("Skipping tests that needs the wgpu lib")
 
-    import wgpu
+    import wgpudawn as wgpu
 
     canvas = RenderCanvas(size=(640, 480))
 
@@ -537,7 +537,7 @@ def backend_render_wgpu(RenderCanvas: type, loop, helper: NativeHelper):
 
 
 def _get_draw_function(device, canvas):
-    import wgpu
+    import wgpudawn as wgpu
 
     shader_source = """
     @vertex

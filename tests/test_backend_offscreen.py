@@ -11,13 +11,13 @@ from testutils import is_pypy, run_tests
 
 
 def test_offscreen_selection_using_env_var():
-    from rendercanvas.offscreen import OffscreenRenderCanvas
+    from rendercanvasdawn.offscreen import OffscreenRenderCanvas
 
     ori = os.getenv("RENDERCANVAS_FORCE_OFFSCREEN")
     os.environ["RENDERCANVAS_FORCE_OFFSCREEN"] = "1"
 
     # We only need the func, but this triggers the auto-import
-    from rendercanvas.auto import select_backend
+    from rendercanvasdawn.auto import select_backend
 
     try:
         if not os.getenv("CI"):
@@ -37,7 +37,7 @@ def test_offscreen_selection_using_env_var():
 
 
 def test_offscreen_selection_using_legacy_env_var():
-    from rendercanvas.offscreen import OffscreenRenderCanvas
+    from rendercanvasdawn.offscreen import OffscreenRenderCanvas
 
     ori1 = os.getenv("RENDERCANVAS_FORCE_OFFSCREEN")
     ori2 = os.getenv("WGPU_FORCE_OFFSCREEN")
@@ -46,7 +46,7 @@ def test_offscreen_selection_using_legacy_env_var():
     os.environ["WGPU_FORCE_OFFSCREEN"] = "1"
 
     # We only need the func, but this triggers the auto-import
-    from rendercanvas.auto import select_backend
+    from rendercanvasdawn.auto import select_backend
 
     try:
         if not os.getenv("CI"):
@@ -71,7 +71,7 @@ def test_offscreen_event_loop():
     """Check that the event-loop handles queued tasks and then returns."""
     # Note: if this test fails, it may run forever, so it's a good idea to have a timeout on the CI job or something
 
-    from rendercanvas.offscreen import loop
+    from rendercanvasdawn.offscreen import loop
 
     ran = set()
 
@@ -94,7 +94,7 @@ def test_offscreen_event_loop():
 
 
 def test_offscreen_canvas_del():
-    from rendercanvas.offscreen import RenderCanvas
+    from rendercanvasdawn.offscreen import RenderCanvas
 
     canvas = RenderCanvas()
     ref = weakref.ref(canvas)
@@ -107,7 +107,7 @@ def test_offscreen_canvas_del():
 
 
 def test_offscreen_extra_size_methods():
-    from rendercanvas.offscreen import RenderCanvas
+    from rendercanvasdawn.offscreen import RenderCanvas
 
     c = RenderCanvas()
 

@@ -1,7 +1,7 @@
-Welcome to the rendercanvas docs!
+Welcome to the rendercanvasdawn docs!
 =================================
 
-.. automodule:: rendercanvas
+.. automodule:: rendercanvasdawn
 
 .. toctree::
     :maxdepth: 2

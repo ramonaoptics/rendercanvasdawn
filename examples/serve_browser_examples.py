@@ -1,17 +1,17 @@
 """
-A little script that serves browser-based example, using a wheel from the local rendercanvas.
+A little script that serves browser-based example, using a wheel from the local rendercanvasdawn.
 
-* Examples that run rendercanvas fully in the browser in Pyodide / PyScript.
+* Examples that run rendercanvasdawn fully in the browser in Pyodide / PyScript.
 * Coming soon: examples that run on the server, with a client in the browser.
 
 What this script does:
 
-* Build the .whl for rendercanvas, so Pyodide can install the dev version.
+* Build the .whl for rendercanvasdawn, so Pyodide can install the dev version.
 * Start a tiny webserver to host html files for a selection of examples.
 * Opens a webpage in the default browser.
 
 Files are loaded from disk on each request, so you can leave the server running
-and just update examples, update rendercanvas and build the wheel, etc.
+and just update examples, update rendercanvasdawn and build the wheel, etc.
 """
 
 import os
@@ -20,7 +20,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import flit
-import rendercanvas
+import rendercanvasdawn
 
 
 # Examples to load as PyScript application
@@ -40,8 +40,8 @@ html_examples = [
 
 root = os.path.abspath(os.path.join(__file__, "..", ".."))
 
-short_version = ".".join(str(i) for i in rendercanvas.version_info[:3])
-wheel_name = f"rendercanvas-{short_version}-py3-none-any.whl"
+short_version = ".".join(str(i) for i in rendercanvasdawn.version_info[:3])
+wheel_name = f"rendercanvasdawn-{short_version}-py3-none-any.whl"
 
 
 def get_html_index():
@@ -94,7 +94,7 @@ pyscript_template = """
         <p style='width:100%; height:100%; background:#aaa; display: flex; justify-content: center; align-items: center; font-size:150%'>Loading ...</p>
     </div>
     <script type="py" src="example.py" ,
-        config='{"packages": ["numpy", "rendercanvas"]}'>
+        config='{"packages": ["numpy", "rendercanvasdawn"]}'>
     </script>
 </body>
 
@@ -103,10 +103,10 @@ pyscript_template = """
 
 
 if not (
-    os.path.isfile(os.path.join(root, "rendercanvas", "__init__.py"))
+    os.path.isfile(os.path.join(root, "rendercanvasdawn", "__init__.py"))
     and os.path.isfile(os.path.join(root, "pyproject.toml"))
 ):
-    raise RuntimeError("This script must run in a checkout repo of rendercanvas.")
+    raise RuntimeError("This script must run in a checkout repo of rendercanvasdawn.")
 
 
 def build_wheel():
@@ -164,14 +164,14 @@ class MyHandler(BaseHTTPRequestHandler):
             if name in py_examples:
                 pyname = name.replace(".html", ".py")
                 html = pyscript_template.replace("example.py", pyname)
-                html = html.replace('"rendercanvas"', f'"./{wheel_name}"')
+                html = html.replace('"rendercanvasdawn"', f'"./{wheel_name}"')
                 html = html.replace("docstring", get_docstring_from_py_file(pyname))
                 self.respond(200, html, "text/html")
             elif name in html_examples:
                 filename = os.path.join(root, "examples", name)
                 with open(filename, "rb") as f:
                     html = f.read().decode()
-                html = html.replace('"rendercanvas"', f'"./{wheel_name}"')
+                html = html.replace('"rendercanvasdawn"', f'"./{wheel_name}"')
                 html = html.replace(
                     "<body>", "<body><a href='/'>Back to list</a><br><br>"
                 )

@@ -22,7 +22,7 @@ This document lists all the changes w.r.t. the last version of the canvas in wgp
 * Handling of sigint (ctrl+c).
 * Support for Trio.
 * Support for running async functions via `loop.add_task()`.
-* Simpler Qt lib selection with `from rendercanvas.pyside6 import RenderCanvas`.
+* Simpler Qt lib selection with `from rendercanvasdawn.pyside6 import RenderCanvas`.
 * Generic scheduling system with modes "ondemand", "continuous", "fastest".
 
 
@@ -30,16 +30,16 @@ This document lists all the changes w.r.t. the last version of the canvas in wgp
 
 In wgpu-py:
 ```py
-from wgpu.gui.auto import WgpuCanvas, run
+from wgpudawn.gui.auto import WgpuCanvas, run
 
 ...
 
 run()
 ```
 
-In rendercanvas:
+In rendercanvasdawn:
 ```py
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 
 ...
 

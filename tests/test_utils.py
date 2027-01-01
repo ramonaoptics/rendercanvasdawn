@@ -3,12 +3,12 @@ import gc
 import sys
 import time
 
-import rendercanvas
+import rendercanvasdawn
 from testutils import run_tests, is_pypy
 
 
 def test_weakbind():
-    weakbind = rendercanvas.core.coreutils.weakbind
+    weakbind = rendercanvasdawn.core.coreutils.weakbind
 
     xx = []
 
@@ -48,7 +48,7 @@ def test_call_later_thread():
         if sys.platform == "darwin":
             leeway = 0.15
 
-    t = rendercanvas.core.coreutils.CallLaterThread()
+    t = rendercanvasdawn.core.coreutils.CallLaterThread()
 
     results = []
 
@@ -110,7 +110,7 @@ def test_call_later_thread_ordering():
     # field of the item).
     leeway = 0.05 if os.getenv("CI") else 0.0
 
-    t = rendercanvas.core.coreutils.CallLaterThread()
+    t = rendercanvasdawn.core.coreutils.CallLaterThread()
     results = []
 
     # The "late" wave is submitted first but due later; the "early" wave is

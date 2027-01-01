@@ -4,7 +4,7 @@ __all__ = ["BaseContext"]
 
 
 class BaseContext:
-    """The base class for context objects in ``rendercanvas``."""
+    """The base class for context objects in ``rendercanvasdawn``."""
 
     # Subclasses must define their present-methods that they support, in oder of preference
     present_methods = []
@@ -31,11 +31,11 @@ class BaseContext:
             self._encoding_params = None
 
     def __repr__(self):
-        return f"<rendercanvas.contexts.{self.__class__.__name__} object at {hex(id(self))}>"
+        return f"<rendercanvasdawn.contexts.{self.__class__.__name__} object at {hex(id(self))}>"
 
     def _create_wgpu_py_context(self) -> object:
         """Create a wgpu.GPUCanvasContext"""
-        import wgpu
+        import wgpudawn as wgpu
 
         if hasattr(wgpu.gpu, "get_canvas_context"):
             # New style wgpu-py API

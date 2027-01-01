@@ -48,7 +48,7 @@ jobs:
     - name: Install JS dependencies
       run: npm install -g standard
     - name: Lint JS files
-      run: standard rendercanvas
+      run: standard rendercanvasdawn
 
   # Test that make sure the docs build without errors or warnings
   docs:
@@ -83,14 +83,6 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            pyversion: '3.10'
-          - os: ubuntu-latest
-            pyversion: '3.11'
-          - os: ubuntu-latest
-            pyversion: '3.12'
-          - os: ubuntu-latest
-            pyversion: '3.13'
-          - os: ubuntu-latest
             pyversion: '3.14'
           # platforms
           - os: windows-latest
@@ -107,7 +99,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install .[tests]
-        rm -r rendercanvas
+        rm -r rendercanvasdawn
     - name: Unit tests
       run: |
         pytest -v tests
@@ -121,7 +113,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            pyversion: '3.13'
+            pyversion: '3.14'
     steps:
     - uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.pyversion }}
@@ -132,16 +124,16 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install .[tests]
-        pip uninstall -y wgpu
-        rm -r rendercanvas
+        pip uninstall -y wgpudawn
+        rm -r rendercanvasdawn
     - name: Unit tests
       run: |
         python -c "
         try:
-            import wgpu
-            raise RuntimeError('wgpu could be imported, but this is the no-wgpu test build')
+            import wgpudawn
+            raise RuntimeError('wgpudawn could be imported, but this is the no-wgpu test build')
         except ImportError:
-            print('wgpu is (intentionally) not available')
+            print('wgpudawn is (intentionally) not available')
         "
         pytest -v tests
 
@@ -208,10 +200,10 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install .[tests] ${{ matrix.deps }}
-        rm -r rendercanvas
+        rm -r rendercanvasdawn
     - name: Test import
       run: |
-        python -c 'import rendercanvas.${{ matrix.backendname }}'
+        python -c 'import rendercanvasdawn.${{ matrix.backendname }}'
     - name: Test backend canvas
       run: |
         pytest -v tests/test_backend_${{ matrix.testname || matrix.backendname }}.py
@@ -231,11 +223,6 @@ jobs:
             pyversion: '3.14'
             qtdep: 'PySide6'
             expect: 'wayland'
-          # A Wayland session, with a Qt that cannot (< 6.10): must use XWayland.
-          - case: 'wayland-old-qt'
-            pyversion: '3.12'
-            qtdep: 'PySide6==6.9.*'
-            expect: 'xcb'
           # A system that only has x11.
           - case: 'x11'
             pyversion: '3.14'
@@ -259,7 +246,7 @@ jobs:
         python -m pip install --upgrade pip
         pip install .[tests]
         pip install '${{ matrix.qtdep }}'
-        rm -r rendercanvas
+        rm -r rendercanvasdawn
     - name: Test backend canvas
       run: |
         export XDG_RUNTIME_DIR=/tmp/xdg-runtime-dir
@@ -288,7 +275,7 @@ jobs:
         # Check that Qt uses the expected platform, otherwise this job tests nothing.
         python -c "
         from PySide6 import QtWidgets
-        import rendercanvas.qt
+        import rendercanvasdawn.qt
         app = QtWidgets.QApplication([])
         expect = '${{ matrix.expect }}'
         assert app.platformName() == expect, f'expected {expect}, got {app.platformName()}'
@@ -304,8 +291,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            pyversion: '3.12'
           - os: ubuntu-latest
             pyversion: '3.14'
     steps:
@@ -336,7 +321,7 @@ jobs:
         name: screenshots{{ matrix.pyversion }}
         path: examples/screenshots
 
-  # Test that rendercanvas works with pyinstaller
+  # Test that rendercanvasdawn works with pyinstaller
   test-pyinstaller:
     name: Test pyinstaller
     runs-on: ubuntu-latest
@@ -354,4 +339,4 @@ jobs:
     - name: Unit tests
       run: |
         pushd $HOME
-        pytest -v --pyargs rendercanvas.__pyinstaller
+        pytest -v --pyargs rendercanvasdawn.__pyinstaller

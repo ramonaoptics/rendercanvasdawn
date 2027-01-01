@@ -4,7 +4,7 @@ Qt app
 
 An example demonstrating a qt app with a wgpu viz inside.
 
-Note how the ``rendercanvas.qt.loop`` object is not even imported;
+Note how the ``rendercanvasdawn.qt.loop`` object is not even imported;
 you can simply run ``app.exec()`` the Qt way.
 """
 
@@ -25,8 +25,8 @@ for lib in ("PySide6", "PyQt6", "PySide2", "PyQt5"):
     except ModuleNotFoundError:
         pass
 
-from rendercanvas.qt import QRenderWidget
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.qt import QRenderWidget
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 class ExampleWidget(QtWidgets.QWidget):

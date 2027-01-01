@@ -47,7 +47,7 @@ class EnumType(type):
 
     def __repr__(cls):
         if cls is BaseEnum:
-            return "<rendercanvas.BaseEnum>"
+            return "<rendercanvasdawn.BaseEnum>"
         pkg = cls.__module__.split(".")[0]
         name = cls.__name__
         options = []
@@ -136,7 +136,7 @@ class EventType(BaseEnum):
 
     This includes the events from the jupyter_rfb event spec (see
     https://jupyter-rfb.readthedocs.io/en/stable/events.html) plus some
-    rendercanvas-specific events.
+    rendercanvasdawn-specific events.
     """
 
     # Jupter_rfb spec

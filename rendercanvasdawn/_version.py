@@ -25,7 +25,7 @@ from pathlib import Path
 __version__ = "3.1.2"
 
 # Set this to your library name
-project_name = "rendercanvas"
+project_name = "rendercanvasdawn"
 
 
 logger = logging.getLogger(project_name)

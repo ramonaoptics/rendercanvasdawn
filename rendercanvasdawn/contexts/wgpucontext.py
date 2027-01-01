@@ -15,7 +15,7 @@ class WgpuContext(BaseContext):
     """A context that exposes an API that provides a GPU texture to render to.
 
     This is inspired by JS' ``GPUCanvasContext``, and the more performant
-    approach for rendering to a ``rendercanvas``. Use
+    approach for rendering to a ``rendercanvasdawn``. Use
     ``canvas.get_wgpu_context()`` to create a ``WgpuContext``.
     """
 
@@ -77,7 +77,7 @@ class WgpuContext(BaseContext):
                 will have on the content of textures returned by ``get_current_texture()``
                 when read, displayed, or used as an image source. Default "opaque".
         """
-        import wgpu
+        import wgpudawn as wgpu
 
         # Basic checks
         if not isinstance(device, wgpu.GPUDevice):
@@ -220,12 +220,12 @@ class WgpuContextToBitmap(WgpuContext):
     def _get_capabilities(self):
         """Get dict of capabilities and cache the result."""
 
-        import wgpu
+        import wgpudawn as wgpu
 
         # Earlier versions wgpu may not be optimal, or may not even work.
         if wgpu.version_info < (0, 27):
             raise RuntimeError(
-                f"The version of wgpu {wgpu.__version__!r} is too old to support bitmap-present of the current version of rendercanvas. Please update wgpu-py."
+                f"The version of wgpu {wgpu.__version__!r} is too old to support bitmap-present of the current version of rendercanvasdawn. Please update wgpu-py."
             )
         if wgpu.version_info < (0, 29):
             logger.warning(

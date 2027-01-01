@@ -6,9 +6,9 @@ Run a wgpu example on the glfw backend, and the trio loop.
 """
 
 import trio
-from rendercanvas.glfw import RenderCanvas
-from rendercanvas.trio import loop
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.glfw import RenderCanvas
+from rendercanvasdawn.trio import loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 RenderCanvas.select_loop(loop)
