@@ -272,13 +272,20 @@ class CallerHelper(QtCore.QObject):
 
     call = Signal(object)
 
-    def __init__(self):
+    def __init__(self, thread):
         super().__init__()
-        self.call.connect(lambda f: f())
+        # The loop can be initialized from another thread, by call_soon_threadsafe().
+        # Connect to a method, because PyQt runs a lambda on the connecting thread.
+        self.moveToThread(thread)
+        self.call.connect(self._on_call)
+
+    def _on_call(self, callback):
+        callback()
 
 
 class QtLoop(BaseLoop):
     _app = None
+    _caller = None
     _we_run_the_loop = False
     _use_call_later_via_thread = True
 
@@ -290,7 +297,10 @@ class QtLoop(BaseLoop):
 
         if already_had_app_on_import:
             self._mark_as_interactive()
-        self._caller = CallerHelper()
+        if self._caller is None:
+            # Never replace it: that would destroy a QObject on this thread, while
+            # the Qt thread may be delivering its events.
+            self._caller = CallerHelper(self._app.thread())
 
     def _rc_run(self):
         # Note: we could detect if asyncio is running (interactive session) and whether
@@ -325,8 +335,11 @@ class QtLoop(BaseLoop):
             self._app.quit()
 
     def _rc_call_soon(self, callback):
-        QtCore.QTimer.singleShot(0, callback)
-        # or self._caller.call.emit(callback)
+        if QtCore.QThread.currentThread() == self._caller.thread():
+            QtCore.QTimer.singleShot(0, callback)
+        else:
+            # A timer never fires on a thread without a Qt event loop
+            self._caller.call.emit(callback)
 
     def _rc_call_soon_threadsafe(self, callback):
         # Because this goes through a signal/slot, it's thread-safe

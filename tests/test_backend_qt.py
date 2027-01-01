@@ -11,6 +11,7 @@ import sys
 import importlib
 
 import gc
+import threading
 import time
 import weakref
 
@@ -103,6 +104,45 @@ def test_backend_qt_present_to_screen():
 
     assert canvas_ref() is None
     assert loop._BaseLoop__state == "off"
+
+
+def test_backend_qt_initialize_from_another_thread():
+    # When the last canvas closes the loop is off, and the next use initializes
+    # it again. If that is call_soon_threadsafe() on another thread, callbacks
+    # must still run on the Qt thread.
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+    canvas = RenderCanvas()
+    loop.call_later(0.1, canvas.close)
+    loop.run()
+    assert loop._BaseLoop__state == "off"
+
+    caller = loop._caller
+    threads = []
+
+    def callback():
+        threads.append(threading.current_thread())
+
+    def use_loop():
+        loop.call_soon_threadsafe(callback)
+        loop.call_soon(callback)
+
+    thread = threading.Thread(target=use_loop)
+    thread.start()
+    thread.join()
+    assert threads == []
+    assert loop._caller is caller
+
+    end_time = time.perf_counter() + 5
+    while time.perf_counter() < end_time and (
+        len(threads) < 2 or loop._BaseLoop__state == "ready"
+    ):
+        app.processEvents()
+        time.sleep(0.001)
+    assert threads == [threading.main_thread()] * 2
+    assert loop._BaseLoop__state == "active"
+
+    loop.stop()
+    app.processEvents()
 
 
 if __name__ == "__main__":
