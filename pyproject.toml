@@ -33,7 +33,7 @@ lint = ["ruff", "pre-commit"]
 examples = [
     "flit",
     "numpy",
-    "wgpudawn",
+    "wgpudawn >= 0.33.0.1",
     "glfw",
     "pyside6",
     "imageio",
@@ -45,12 +45,12 @@ docs = [
     "sphinx>7.2",
     "sphinx_rtd_theme",
     "sphinx-gallery",
-    "wgpudawn",
+    "wgpudawn >= 0.33.0.1",
     "blessed",
 ]
 tests = [
     "pytest",
-    "wgpudawn",
+    "wgpudawn >= 0.33.0.1",
     "glfw",
     "trio",
     "simplejpeg; implementation_name != 'pypy'",
