@@ -8,7 +8,7 @@ Example that renders text with the bitmap context, using Pillow's ImageDraw.
 # run_example = true
 
 import numpy as np
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 from PIL import Image, ImageDraw, ImageFont
 
 

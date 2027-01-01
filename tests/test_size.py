@@ -3,8 +3,8 @@ Test size mechanics.
 """
 
 from testutils import run_tests
-from rendercanvas.core.size import SizeInfo
-from rendercanvas.base import BaseRenderCanvas
+from rendercanvasdawn.core.size import SizeInfo
+from rendercanvasdawn.base import BaseRenderCanvas
 import pytest
 
 

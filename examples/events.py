@@ -7,7 +7,7 @@ An example that display events. Events are printed to stdout and shown in the ca
 
 import json
 
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 

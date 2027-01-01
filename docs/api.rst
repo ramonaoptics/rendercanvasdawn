@@ -1,30 +1,30 @@
 Canvas API
 ==========
 
-These are the classes that make up the rendercanvas API:
+These are the classes that make up the rendercanvasdawn API:
 
-* The :class:`~rendercanvas.BaseRenderCanvas` represents the main API.
-* The :class:`~rendercanvas.BaseLoop` provides functionality to work with the event-loop in a generic way.
-* The :class:`~rendercanvas.EventType` enum specifies the types of events for :func:`canvas.add_event_handler() <rendercanvas.BaseRenderCanvas.add_event_handler>`.
-* The :class:`~rendercanvas.UpdateMode` enum specifies the scheduler behaviour for  :func:`canvas.set_update_mode() <rendercanvas.BaseRenderCanvas.set_update_mode>`.
-* The :class:`~rendercanvas.CursorShape` enum specifies the cursor shapes for :func:`canvas.set_cursor() <rendercanvas.BaseRenderCanvas.set_cursor>`.
+* The :class:`~rendercanvasdawn.BaseRenderCanvas` represents the main API.
+* The :class:`~rendercanvasdawn.BaseLoop` provides functionality to work with the event-loop in a generic way.
+* The :class:`~rendercanvasdawn.EventType` enum specifies the types of events for :func:`canvas.add_event_handler() <rendercanvasdawn.BaseRenderCanvas.add_event_handler>`.
+* The :class:`~rendercanvasdawn.UpdateMode` enum specifies the scheduler behaviour for  :func:`canvas.set_update_mode() <rendercanvasdawn.BaseRenderCanvas.set_update_mode>`.
+* The :class:`~rendercanvasdawn.CursorShape` enum specifies the cursor shapes for :func:`canvas.set_cursor() <rendercanvasdawn.BaseRenderCanvas.set_cursor>`.
 
-.. autoclass:: rendercanvas.BaseRenderCanvas
+.. autoclass:: rendercanvasdawn.BaseRenderCanvas
     :members:
     :member-order: bysource
 
-.. autoclass:: rendercanvas.BaseLoop
+.. autoclass:: rendercanvasdawn.BaseLoop
     :members:
     :member-order: bysource
 
-.. autoclass:: rendercanvas.EventType
+.. autoclass:: rendercanvasdawn.EventType
     :members:
     :member-order: bysource
 
-.. autoclass:: rendercanvas.UpdateMode
+.. autoclass:: rendercanvasdawn.UpdateMode
     :members:
     :member-order: bysource
 
-.. autoclass:: rendercanvas.CursorShape
+.. autoclass:: rendercanvasdawn.CursorShape
     :members:
     :member-order: bysource

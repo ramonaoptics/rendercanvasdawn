@@ -147,7 +147,7 @@ class StubRenderCanvas(BaseRenderCanvas):
         # Process native events.
         #
         # This method is called by the base class before each draw to move
-        # GUI events into the rendercanvas event system.
+        # GUI events into the rendercanvasdawn event system.
         #
         # In some cases one can naturally assume that the 'native' backend is running
         # and events are already processed. E.g. when in a notebook-like env.

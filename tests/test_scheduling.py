@@ -9,8 +9,8 @@ import time
 
 from testutils import run_tests
 
-from rendercanvas.base import BaseCanvasGroup, BaseRenderCanvas
-from rendercanvas.offscreen import StubLoop
+from rendercanvasdawn.base import BaseCanvasGroup, BaseRenderCanvas
+from rendercanvasdawn.offscreen import StubLoop
 
 
 class MyCanvasGroup(BaseCanvasGroup):

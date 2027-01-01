@@ -11,7 +11,7 @@ class BitmapContext(BaseContext):
     """A context that exposes an API that takes a (grayscale or rgba) images bitmap.
 
     This is loosely inspired by JS' ``ImageBitmapRenderingContext``. Rendering
-    bitmaps is a simple way to use ``rendercanvas``, but usually not as
+    bitmaps is a simple way to use ``rendercanvasdawn``, but usually not as
     performant as a wgpu context. Use ``canvas.get_bitmap_context()`` to create
     a ``BitmapContext``.
     """
@@ -150,7 +150,7 @@ class BitmapContextToScreen(BitmapContext):
         super().__init__(present_info)
 
         # Init wgpu
-        import wgpu
+        import wgpudawn as wgpu
 
         from ._fullscreen import FullscreenTexture
 

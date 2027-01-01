@@ -8,7 +8,7 @@ import threading
 import weakref
 
 # Support sniffio, play nice.
-# Note that in rendercanvas we recommend using sys.get_asyncgen_hooks to detect the current loop object,
+# Note that in rendercanvasdawn we recommend using sys.get_asyncgen_hooks to detect the current loop object,
 # because that is faster and also works for events and call-later's.
 try:
     from sniffio import thread_local as sniffio_thread_local
@@ -16,7 +16,7 @@ except ImportError:
     sniffio_thread_local = threading.local()
 
 
-logger = logging.getLogger("rendercanvas")
+logger = logging.getLogger("rendercanvasdawn")
 
 
 class Sleeper:

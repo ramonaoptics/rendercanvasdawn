@@ -4,8 +4,8 @@ Test the EventEmitter.
 
 import time
 
-from rendercanvas.core.events import EventEmitter, EventType
-from rendercanvas.core.size import SizeInfo
+from rendercanvasdawn.core.events import EventEmitter, EventType
+from rendercanvasdawn.core.size import SizeInfo
 from testutils import run_tests
 import pytest
 

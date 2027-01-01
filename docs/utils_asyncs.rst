@@ -1,5 +1,5 @@
 ``utils.asyncs``
 ================
 
-.. automodule:: rendercanvas.utils.asyncs
+.. automodule:: rendercanvasdawn.utils.asyncs
     :members:

@@ -1,5 +1,5 @@
 import numpy as np
-from rendercanvas.contexts import (
+from rendercanvasdawn.contexts import (
     BaseContext,
     BitmapContext,
     BitmapContextToBitmap,
@@ -7,8 +7,10 @@ from rendercanvas.contexts import (
     BitmapContextToScreen,
     WgpuContextToBitmap,
 )
-from rendercanvas.core.encoders import CAN_JPEG
-from rendercanvas.offscreen import OffscreenRenderCanvas as ManualOffscreenRenderCanvas
+from rendercanvasdawn.core.encoders import CAN_JPEG
+from rendercanvasdawn.offscreen import (
+    OffscreenRenderCanvas as ManualOffscreenRenderCanvas,
+)
 
 from testutils import can_use_wgpu_lib, run_tests
 import pytest
@@ -470,7 +472,7 @@ def test_wgpu_context_hdr():
 def test_wgpu_context_view_formats():
     # A format passed to configure() must reach the present texture, or a view
     # in that format cannot be created and the argument silently does nothing.
-    import wgpu
+    import wgpudawn as wgpu
 
     device = wgpu.utils.get_default_device()
     usage = wgpu.TextureUsage.RENDER_ATTACHMENT | wgpu.TextureUsage.TEXTURE_BINDING

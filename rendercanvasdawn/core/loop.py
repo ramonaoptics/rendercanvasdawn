@@ -37,7 +37,7 @@ HANDLED_SIGNALS = (
 class BaseLoop:
     """The base class for an event-loop object.
 
-    The rendercanvas ``loop`` object is a proxy to a real event-loop. It abstracts away methods like ``run()``,
+    The rendercanvasdawn ``loop`` object is a proxy to a real event-loop. It abstracts away methods like ``run()``,
     ``call_later``, ``call_soon_threadsafe()``, and more.
 
     Canvas backends can implement their own loop subclass (like qt and wx do), but a
@@ -49,7 +49,7 @@ class BaseLoop:
 
     **Details about loop lifetime**
 
-    The rendercanvas loop object is a proxy, which has to support a variety of backends.
+    The rendercanvasdawn loop object is a proxy, which has to support a variety of backends.
     To realize this, it has the following lifetime model:
 
     * off:
@@ -68,7 +68,7 @@ class BaseLoop:
     * interactive:
         * Entered in ``_rc_init()`` when the backend detects that the loop is interactive.
         * Example use-cases are a notebook or interactive IDE, usually via asyncio.
-        * This means there is a persistent native loop already running, which rendercanvas makes use of.
+        * This means there is a persistent native loop already running, which rendercanvasdawn makes use of.
     * active:
         * Entered when the backend-loop starts running, but not via the loop's ``run()`` method.
         * This is detected via the aforementioned co-routine.
@@ -82,7 +82,7 @@ class BaseLoop:
     * In backends like Qt, the native loop can be started without us knowing: state "active".
     * In interactive settings like an IDE that runs an asyncio or Qt loop, the
       loop becomes "interactive" as soon as the first canvas is created.
-    * The rendercanvas loop can be in the 'off' state while the native loop is running (especially for the 'interactive' case).
+    * The rendercanvasdawn loop can be in the 'off' state while the native loop is running (especially for the 'interactive' case).
 
     """
 
@@ -180,7 +180,7 @@ class BaseLoop:
 
         All tasks are stopped when the loop stops.
 
-        Tasks created this way can only use ``sleep()`` and ``Event()`` from ``rendercanvas.utils.asyncs``,
+        Tasks created this way can only use ``sleep()`` and ``Event()`` from ``rendercanvasdawn.utils.asyncs``,
         but they work on any backend. If you want to use asyncio, use asyncio's ``create_task()`` instead.
         See :ref:`async` for more details.
         """
@@ -606,7 +606,7 @@ class CallbackManager:
 
 
 class CallbackHandle:
-    """A wrapper for a callback that is scheduled to run by the rendercanvas loop."""
+    """A wrapper for a callback that is scheduled to run by the rendercanvasdawn loop."""
 
     # Note that this is user-facing API
 

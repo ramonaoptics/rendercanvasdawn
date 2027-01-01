@@ -1,5 +1,5 @@
 """
-Test basics of rendercanvas.utils.asyncs.
+Test basics of rendercanvasdawn.utils.asyncs.
 """
 
 # ruff: noqa: N803
@@ -12,11 +12,11 @@ import time
 import pytest
 from testutils import run_tests
 
-from rendercanvas.asyncio import AsyncioLoop
-from rendercanvas.base import BaseCanvasGroup, BaseRenderCanvas
-from rendercanvas.raw import RawLoop
-from rendercanvas.trio import TrioLoop
-from rendercanvas.utils import asyncs
+from rendercanvasdawn.asyncio import AsyncioLoop
+from rendercanvasdawn.base import BaseCanvasGroup, BaseRenderCanvas
+from rendercanvasdawn.raw import RawLoop
+from rendercanvasdawn.trio import TrioLoop
+from rendercanvasdawn.utils import asyncs
 
 loop_classes = [RawLoop, AsyncioLoop, TrioLoop]
 
@@ -122,7 +122,7 @@ def test_with_pumped_loop_via_asyncio():
     loop = PumpableRawLoop()
 
     result = []
-    ref_result = ["rendercanvas.utils.asyncadapter", "done"]
+    ref_result = ["rendercanvasdawn.utils.asyncadapter", "done"]
 
     async def the_task():
         # The rc task that we will be running

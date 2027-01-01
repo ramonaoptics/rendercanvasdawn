@@ -1,5 +1,5 @@
 """
-Support to run rendercanvas in a webbrowser via Pyodide.
+Support to run rendercanvasdawn in a webbrowser via Pyodide.
 
 User code must provide a canvas that is in the dom, by passing the canvas
 element or its id. By default it selects an element with id "canvas". It
@@ -27,14 +27,14 @@ from js import window, document, ImageData, Uint8ClampedArray, OffscreenCanvas
 def _inject_js_and_css():
     js = ""
     for fname in ["renderview.js", "renderview-pyodide.js"]:
-        js_path = resource_files("rendercanvas.core").joinpath(fname)
+        js_path = resource_files("rendercanvasdawn.core").joinpath(fname)
         js += js_path.read_text(encoding="utf-8")
     js = "(function () {\n{JS}\n})();".replace("JS", js)  # wrap in IIFE module
     script_el = document.createElement("script")
     script_el.textContent = js
     document.head.appendChild(script_el)
 
-    css_path = resource_files("rendercanvas.core").joinpath("renderview.css")
+    css_path = resource_files("rendercanvasdawn.core").joinpath("renderview.css")
     style_el = document.createElement("style")
     style_el.textContent = css_path.read_text(encoding="utf-8")
     document.head.appendChild(style_el)
@@ -94,11 +94,11 @@ class PyodideRenderCanvas(BaseRenderCanvas):
         # Called from JS
         event = event.to_py()
 
-        # renderview.js may generate events that rendercanvas does not yet know
+        # renderview.js may generate events that rendercanvasdawn does not yet know
         if event["type"] not in valid_event_types:
             return
 
-        # Compatibility between new renderview event spec and current rendercanvas/pygfx events
+        # Compatibility between new renderview event spec and current rendercanvasdawn/pygfxdawn events
         event["event_type"] = event.pop("type")
         event["time_stamp"] = event.pop("timestamp")
 

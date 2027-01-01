@@ -7,9 +7,9 @@ Run cube example in two canvases.
 
 # test_example = true
 
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 canvas1 = RenderCanvas(title="$backend 1", update_mode="continuous")
 draw_frame1 = setup_drawing_sync(canvas1)

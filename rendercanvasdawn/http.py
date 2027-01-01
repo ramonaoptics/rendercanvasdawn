@@ -39,7 +39,7 @@ HTML = """<!DOCTYPE html>
 
 
 def _load_resource(fname):
-    return resource_files("rendercanvas.core").joinpath(fname).read_text()
+    return resource_files("rendercanvasdawn.core").joinpath(fname).read_text()
 
 
 # A dict with resources to serve. It maps path -> (content-type, body)
@@ -252,7 +252,7 @@ class HttpLoop(AsyncioLoop):
         return super().run()
 
     def _rc_run(self):
-        # Allow the standard rendercanvas usage (``loop.run()``) to start the web server
+        # Allow the standard rendercanvasdawn usage (``loop.run()``) to start the web server
 
         from uvicorn.main import main as uvicorn_main
 
@@ -272,9 +272,9 @@ class HttpLoop(AsyncioLoop):
             try:
                 asyncio.get_running_loop().create_task(loop._rc_run_async())
             except Exception as err:
-                logger.error("could not start rendercanvas loop:", err)
+                logger.error("could not start rendercanvasdawn loop:", err)
             else:
-                logger.info("rendercanvas loop started")
+                logger.info("rendercanvasdawn loop started")
 
 
 loop = HttpLoop()
@@ -369,7 +369,7 @@ class HttpRenderCanvas(BaseRenderCanvas):
             elif type == "close":
                 self.close()
             elif type in valid_event_types:
-                # Compatibility between new renderview event spec and current rendercanvas/pygfx events
+                # Compatibility between new renderview event spec and current rendercanvasdawn/pygfxdawn events
                 event["event_type"] = event.pop("type")
                 event["time_stamp"] = event.pop("timestamp")
                 # Turn lists into tuples (js/json does not have tuples)
@@ -493,7 +493,7 @@ class HttpRenderCanvas(BaseRenderCanvas):
             "fps": d["confirmed_frames"] / fps_div,
         }
 
-    # --- the API to be a rendercanvas backend
+    # --- the API to be a rendercanvasdawn backend
 
     def _rc_gui_poll(self):
         pass

@@ -3,18 +3,18 @@ Cube in the browser
 -------------------
 
 Run a wgpu example with the http backend. Note that the http backend can be used
-with most examples by simply using ``from rendercanvas.http import RenderCanvas,
+with most examples by simply using ``from rendercanvasdawn.http import RenderCanvas,
 loop``. This example also shows how the web-page can be customized.
 
-Also see fastapi_app.py for how to integrate a rendercanvas into a larger web
+Also see fastapi_app.py for how to integrate a rendercanvasdawn into a larger web
 application.
 """
 
 # run_example = false
 
-from rendercanvas.http import RenderCanvas, loop, resources
-from rendercanvas.utils.cube import setup_drawing_sync
-from rendercanvas.core.encoders import encode_png
+from rendercanvasdawn.http import RenderCanvas, loop, resources
+from rendercanvasdawn.utils.cube import setup_drawing_sync
+from rendercanvasdawn.core.encoders import encode_png
 import numpy as np
 
 

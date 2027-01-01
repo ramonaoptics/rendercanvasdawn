@@ -8,12 +8,12 @@ Test the behaviour of our asyncadapter w.r.t. sniffio.
 import asyncio
 
 from testutils import run_tests
-from rendercanvas.base import BaseCanvasGroup, BaseRenderCanvas
-from rendercanvas.asyncio import loop as asyncio_loop
+from rendercanvasdawn.base import BaseCanvasGroup, BaseRenderCanvas
+from rendercanvasdawn.asyncio import loop as asyncio_loop
 
-from rendercanvas.asyncio import AsyncioLoop
-from rendercanvas.trio import TrioLoop
-from rendercanvas.raw import RawLoop
+from rendercanvasdawn.asyncio import AsyncioLoop
+from rendercanvasdawn.trio import TrioLoop
+from rendercanvasdawn.raw import RawLoop
 
 import sniffio
 import pytest
@@ -82,7 +82,7 @@ def test_sniffio_on_loop(SomeLoop):
     for key, val in names:
         if key == "close":
             continue
-        assert val == "rendercanvas.utils.asyncadapter"
+        assert val == "rendercanvasdawn.utils.asyncadapter"
 
 
 def test_asyncio():

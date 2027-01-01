@@ -22,10 +22,10 @@ from .core.events import valid_event_types
 def _load_js_and_css():
     js = ""
     for fname in ["renderview.js", "renderview-afm.js"]:
-        js_path = resource_files("rendercanvas.core").joinpath(fname)
+        js_path = resource_files("rendercanvasdawn.core").joinpath(fname)
         js += js_path.read_text(encoding="utf-8") + "\n\n"
 
-    css_path = resource_files("rendercanvas.core").joinpath("renderview.css")
+    css_path = resource_files("rendercanvasdawn.core").joinpath("renderview.css")
 
     return js, css_path.read_text(encoding="utf-8")
 
@@ -179,7 +179,7 @@ class AnywidgetRenderCanvas(BaseRenderCanvas, anywidget.AnyWidget):
             elif event_type == "close":
                 self.close()
             elif event_type in valid_event_types:
-                # Compatibility between new renderview event spec and current rendercanvas/pygfx events
+                # Compatibility between new renderview event spec and current rendercanvasdawn/pygfxdawn events
                 event["event_type"] = event.pop("type")
                 event["time_stamp"] = event.pop("timestamp")
                 # Turn lists into tuples (js/json does not have tuples)
@@ -293,7 +293,7 @@ class AnywidgetRenderCanvas(BaseRenderCanvas, anywidget.AnyWidget):
             self._rfb_stats["delivery_sum"] += feedback["localtime"] - timestamp
             self._rfb_stats["last_time"] = time.time()
 
-    # --- the API to be a rendercanvas backend
+    # --- the API to be a rendercanvasdawn backend
 
     def _rc_gui_poll(self):
         pass

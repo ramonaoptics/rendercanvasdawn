@@ -2,8 +2,8 @@
 
 [project]
 dynamic = ["version"]
-name = "rendercanvas"
-description = "One canvas API, multiple backends"
+name = "rendercanvasdawn"
+description = "One canvas API, multiple backends. A fork of rendercanvas for wgpudawn."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Almar Klein" }, { name = "Korijn van Golen" }]
@@ -12,12 +12,13 @@ keywords = [
     "rendering",
     "graphics",
     "wgpu",
+    "dawn",
     "qt",
     "wx",
     "glfw",
     "jupyter",
 ]
-requires-python = ">= 3.10"
+requires-python = ">= 3.14"
 dependencies = ["numpy"] # Numpy is the only hard dependency
 
 [project.optional-dependencies]
@@ -32,7 +33,7 @@ lint = ["ruff", "pre-commit"]
 examples = [
     "flit",
     "numpy",
-    "wgpu",
+    "wgpudawn",
     "glfw",
     "pyside6",
     "imageio",
@@ -44,26 +45,25 @@ docs = [
     "sphinx>7.2",
     "sphinx_rtd_theme",
     "sphinx-gallery",
-    "wgpu",
+    "wgpudawn",
     "blessed",
 ]
 tests = [
     "pytest",
-    "wgpu",
+    "wgpudawn",
     "glfw",
     "trio",
     "simplejpeg; implementation_name != 'pypy'",
 ]
-dev = ["rendercanvas[lint,tests,examples,docs]"]
+dev = ["rendercanvasdawn[lint,tests,examples,docs]"]
 
 [project.entry-points."pyinstaller40"]
-hook-dirs = "rendercanvas.__pyinstaller:get_hook_dirs"
-tests = "rendercanvas.__pyinstaller:get_test_dirs"
+hook-dirs = "rendercanvasdawn.__pyinstaller:get_hook_dirs"
+tests = "rendercanvasdawn.__pyinstaller:get_test_dirs"
 
 [project.urls]
-Homepage = "https://github.com/pygfx/rendercanvas"
+Upstream = "https://github.com/pygfx/rendercanvas"
 Documentation = "https://rendercanvas.readthedocs.io"
-Repository = "https://github.com/pygfx/rendercanvas"
 
 # ===== Building
 
@@ -76,6 +76,8 @@ build-backend = "flit_core.buildapi"
 
 [tool.ruff]
 line-length = 88
+# Keep the formatting of the upstream project
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["F", "E", "W", "N", "B", "RUF"]

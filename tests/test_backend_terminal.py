@@ -5,8 +5,8 @@ Tests for the terminal backend.
 import io
 import sys
 
-import rendercanvas
-from rendercanvas.base import BaseCanvasGroup
+import rendercanvasdawn
+from rendercanvasdawn.base import BaseCanvasGroup
 
 import pytest
 from testutils import run_tests
@@ -17,15 +17,15 @@ from testutils_backends import BACKEND_TEST_FUNCS, NativeHelper
 if not (__name__ == "__main__" or any(__name__ in a for a in sys.argv)):
     pytest.skip(f"Skipping backend specific tests {__name__}", allow_module_level=True)
 
-from rendercanvas.terminal import RenderCanvas, loop
+from rendercanvasdawn.terminal import RenderCanvas, loop
 
 
 def setup_module():
-    rendercanvas.terminal.term_stream = io.StringIO()
+    rendercanvasdawn.terminal.term_stream = io.StringIO()
 
 
 def teardown_module():
-    rendercanvas.terminal.term_stream = sys.__stdout__
+    rendercanvasdawn.terminal.term_stream = sys.__stdout__
 
 
 # ----- A fresh canvas class and loop, for use in these tests

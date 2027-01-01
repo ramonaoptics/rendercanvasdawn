@@ -7,9 +7,9 @@ Run a wgpu example on the glfw backend, and the asyncio loop
 
 import asyncio
 
-from rendercanvas.glfw import RenderCanvas
-from rendercanvas.asyncio import loop
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.glfw import RenderCanvas
+from rendercanvasdawn.asyncio import loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 # The asyncio loop is the default, but this may change, so better be explicit.

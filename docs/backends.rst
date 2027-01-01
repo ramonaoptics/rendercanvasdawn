@@ -4,7 +4,7 @@ Backends
 Overview
 --------
 
-The table below gives an overview of the names in the different ``rendercanvas`` backend modules.
+The table below gives an overview of the names in the different ``rendercanvasdawn`` backend modules.
 
 .. list-table::
 
@@ -97,13 +97,13 @@ The auto backend
 
 Generally the best approach for examples and small applications is to use the
 automatically selected backend. This ensures that the code is portable
-across different machines and environments. Importing from ``rendercanvas.auto`` selects a
+across different machines and environments. Importing from ``rendercanvasdawn.auto`` selects a
 suitable backend depending on the environment and more. See
 :ref:`interactive_use` for details.
 
 .. code-block:: py
 
-    from rendercanvas.auto import RenderCanvas, loop
+    from rendercanvasdawn.auto import RenderCanvas, loop
 
     canvas = RenderCanvas(title="Example")
     canvas.request_draw(your_draw_function)
@@ -116,11 +116,11 @@ Support for GLFW
 
 `GLFW <https://github.com/FlorianRhiem/pyGLFW>`_ is a lightweight windowing toolkit.
 Install it with ``pip install glfw``. The preferred approach is to use the auto backend,
-but you can replace ``from rendercanvas.auto`` with ``from rendercanvas.glfw`` to force using GLFW.
+but you can replace ``from rendercanvasdawn.auto`` with ``from rendercanvasdawn.glfw`` to force using GLFW.
 
 .. code-block:: py
 
-    from rendercanvas.glfw import RenderCanvas, loop
+    from rendercanvasdawn.glfw import RenderCanvas, loop
 
     canvas = RenderCanvas(title="Example")
     canvas.request_draw(your_draw_function)
@@ -132,8 +132,8 @@ By default, the ``glfw`` backend uses an event-loop based on asyncio. But you ca
 
 .. code-block:: py
 
-    from rendercanvas.glfw import RenderCanvas
-    from rendercanvas.trio import loop
+    from rendercanvasdawn.glfw import RenderCanvas
+    from rendercanvasdawn.trio import loop
 
     # Use another loop than the default
     RenderCanvas.select_loop(loop)
@@ -158,18 +158,18 @@ Support for Qt
 --------------
 
 RenderCanvas has support for PyQt5, PyQt6, PySide2 and PySide6.
-For a toplevel widget, the ``rendercanvas.qt.RenderCanvas`` class can be imported. If you want to
-embed the canvas as a subwidget, use ``rendercanvas.qt.QRenderWidget`` instead.
+For a toplevel widget, the ``rendercanvasdawn.qt.RenderCanvas`` class can be imported. If you want to
+embed the canvas as a subwidget, use ``rendercanvasdawn.qt.QRenderWidget`` instead.
 
-Importing ``rendercanvas.qt`` detects what qt library is currently imported:
+Importing ``rendercanvasdawn.qt`` detects what qt library is currently imported:
 
 .. code-block:: py
 
-    # Import Qt first, otherwise rendercanvas does not know what qt-lib to use
+    # Import Qt first, otherwise rendercanvasdawn does not know what qt-lib to use
     from PySide6 import QtWidgets
 
-    from rendercanvas.qt import RenderCanvas  # use this for top-level windows
-    from rendercanvas.qt import QRenderWidget  # use this for widgets in you application
+    from rendercanvasdawn.qt import RenderCanvas  # use this for top-level windows
+    from rendercanvasdawn.qt import QRenderWidget  # use this for widgets in you application
 
     app = QtWidgets.QApplication([])
 
@@ -186,7 +186,7 @@ Alternatively, you can select the specific qt library to use, making it easy to 
 
 .. code-block:: py
 
-    from rendercanvas.pyside6 import RenderCanvas, loop
+    from rendercanvasdawn.pyside6 import RenderCanvas, loop
 
     # Instantiate the canvas
     canvas = RenderCanvas(title="Example")
@@ -198,7 +198,7 @@ Alternatively, you can select the specific qt library to use, making it easy to 
 
 
 For Linux users with Wayland: Qt can run on Wayland natively. For
-``present_method="screen"`` rendercanvas needs the ``wl_display`` that Qt is connected to,
+``present_method="screen"`` rendercanvasdawn needs the ``wl_display`` that Qt is connected to,
 because a Wayland surface can only be used with the display-connection that created it.
 Qt libs that cannot provide it (which depends on the Qt library and version) are put on
 XWayland instead, by setting the env var ``QT_QPA_PLATFORM`` to 'xcb'. To force either
@@ -209,8 +209,8 @@ But the other way around, running a Qt canvas in e.g. the trio loop, works fine:
 
 .. code-block:: py
 
-    from rendercanvas.pyside6 import RenderCanvas
-    from rendercanvas.trio import loop
+    from rendercanvasdawn.pyside6 import RenderCanvas
+    from rendercanvasdawn.trio import loop
 
     # Use another loop than the default
     RenderCanvas.select_loop(loop)
@@ -246,14 +246,14 @@ Support for wx
 --------------
 
 RenderCanvas has support for wxPython. However, because of wx's specific behavior, this backend is less well tested than the other backends.
-For a toplevel widget, the ``rendercanvas.wx.RenderCanvas`` class can be imported. If you want to
-embed the canvas as a subwidget, use ``rendercanvas.wx.RenderWidget`` instead.
+For a toplevel widget, the ``rendercanvasdawn.wx.RenderCanvas`` class can be imported. If you want to
+embed the canvas as a subwidget, use ``rendercanvasdawn.wx.RenderWidget`` instead.
 
 
 .. code-block:: py
 
     import wx
-    from rendercanvas.wx import RenderCanvas
+    from rendercanvasdawn.wx import RenderCanvas
 
     app = wx.App()
 
@@ -273,12 +273,12 @@ You can also use a "fake" canvas to draw offscreen and get the result as a numpy
 Note that you can render to a texture without using any canvas
 object, but in some cases it's convenient to do so with a canvas-like API.
 
-.. autoclass:: rendercanvas.offscreen.OffscreenRenderCanvas
+.. autoclass:: rendercanvasdawn.offscreen.OffscreenRenderCanvas
     :members:
 
 .. code-block:: py
 
-    from rendercanvas.offscreen import RenderCanvas
+    from rendercanvasdawn.offscreen import RenderCanvas
 
     # Instantiate the canvas
     canvas = RenderCanvas(size=(500, 400), pixel_ratio=1)
@@ -304,7 +304,7 @@ It can be run with any render-canvas based application that uses the auto backen
     $ RENDERCANVAS_BACKEND=terminal python my_app.py
 
 
-.. autoclass:: rendercanvas.terminal.TerminalRenderCanvas
+.. autoclass:: rendercanvasdawn.terminal.TerminalRenderCanvas
     :members:
 
 
@@ -313,14 +313,14 @@ Support for http / web (experimental)
 
 The http backend can be used to open a canvas in a browser, streaming the images over a websocket.
 
-.. autoclass:: rendercanvas.http.HttpRenderCanvas
+.. autoclass:: rendercanvasdawn.http.HttpRenderCanvas
     :members:
 
 It can be enabled simply by selecting the http backend:
 
 .. code-block:: py
 
-    from rendercanvas.http import RenderCanvas
+    from rendercanvasdawn.http import RenderCanvas
 
     ... your normal code as usual
 
@@ -329,7 +329,7 @@ It is also possible to customize the server's resources, see the ``cube_http.py`
 
 .. code-block:: py
 
-    from rendercanvas.http import RenderCanvas, loop, resources
+    from rendercanvasdawn.http import RenderCanvas, loop, resources
 
     resources["index.html"] = "text/html", your custom html
     resources["logo.png"] = "image/png", encode_png(numpy_array)
@@ -339,13 +339,13 @@ Finally, you can embed it in a larger ASGI application. This requires the framew
 .. code-block:: py
 
     from fastapi import FastAPI
-    from rendercanvas.http import RenderCanvas, asgi
+    from rendercanvasdawn.http import RenderCanvas, asgi
 
     app = FastAPI()
 
     ...
 
-    # Attach the rendercanvas part at a sub path
+    # Attach the rendercanvasdawn part at a sub path
     app.mount("/rendercanvas_path", asgi)
 
 
@@ -359,7 +359,7 @@ The ``jupyter`` backend is the previous backend to provide notebook support, whi
 
 .. code-block:: py
 
-    from rendercanvas.auto import RenderCanvas  # uses anywidget when in a notebook
+    from rendercanvasdawn.auto import RenderCanvas  # uses anywidget when in a notebook
 
     canvas = RenderCanvas()
 
@@ -368,7 +368,7 @@ The ``jupyter`` backend is the previous backend to provide notebook support, whi
     canvas  # Use as cell output
 
 
-.. autoclass:: rendercanvas.anywidget.AnywidgetRenderCanvas
+.. autoclass:: rendercanvasdawn.anywidget.AnywidgetRenderCanvas
     :members:
 
 
@@ -376,7 +376,7 @@ Support for Pyodide
 -------------------
 
 When Python is running in the browser using Pyodide, the auto backend selects
-the ``rendercanvas.pyodide.PyodideRenderCanvas`` class. This backend requires no
+the ``rendercanvasdawn.pyodide.PyodideRenderCanvas`` class. This backend requires no
 additional dependencies. Currently only presenting a bitmap is supported, as
 shown in the examples :doc:`noise.py <gallery/noise>` and :doc:`snake.py<gallery/snake>`.
 Support for wgpu is underway.
@@ -400,12 +400,12 @@ An example using PyScript (which uses Pyodide):
     <body>
         <canvas id='canvas' style="background:#aaa; width: 640px; height: 480px;"></canvas>
         <br>
-        <script type="py" src="yourcode.py" config='{"packages": ["numpy", "rendercanvas"]}'>
+        <script type="py" src="yourcode.py" config='{"packages": ["numpy", "rendercanvasdawn"]}'>
         </script>
     </body>
     </html>
 
-The 'canvas_element' can also be a ``<div>`` element with the class 'rendercanvas-wrapper'. In this
+The 'canvas_element' can also be a ``<div>`` element with the class 'rendercanvasdawn-wrapper'. In this
 case the canvas will be created inside that wrapper, plus additional things to support features like
 a title bar and manual resizing. These features can be enabled with the 'has-titlebar' and 'is-resizable' css classes.
 The wrapper can also contain placeholder elements that will be deleted once the canvas is loaded:
@@ -425,7 +425,7 @@ The wrapper can also contain placeholder elements that will be deleted once the 
             </p>
         </div>
         <br>
-        <script type="py" src="yourcode.py" config='{"packages": ["numpy", "rendercanvas"]}'>
+        <script type="py" src="yourcode.py" config='{"packages": ["numpy", "rendercanvasdawn"]}'>
         </script>
     </body>
     </html>
@@ -449,7 +449,7 @@ Similar as with PyScript, you can chose between a ``<canvas>``  and a ``<div cla
                 pythonCode = `
                     # Use python script as normally
                     import numpy as np
-                    from rendercanvas.auto import RenderCanvas, loop
+                    from rendercanvasdawn.auto import RenderCanvas, loop
 
                     canvas = RenderCanvas()
                     context = canvas.get_bitmap_context()
@@ -464,7 +464,7 @@ Similar as with PyScript, you can chose between a ``<canvas>``  and a ``<div cla
             await pyodide.loadPackage("micropip");
             const micropip = pyodide.pyimport("micropip");
             await micropip.install("numpy");
-            await micropip.install("rendercanvas");
+            await micropip.install("rendercanvasdawn");
             // have to call as runPythonAsync
             pyodide.runPythonAsync(pythonCode);
             }
@@ -484,7 +484,7 @@ Selecting a backend with env vars
 The automatic backend selection can be influenced with the use of environment
 variables. This makes it possible to e.g. create examples using the
 auto-backend, and allow these examples to run on CI with the offscreen backend.
-Note that once ``rendercanvas.auto`` is imported, the selection has been made,
+Note that once ``rendercanvasdawn.auto`` is imported, the selection has been made,
 and importing it again always yields the same backend.
 
 * ``RENDERCANVAS_BACKEND``: Set the name of the backend that the auto-backend should select. Case insensituve.
@@ -501,17 +501,17 @@ Rendercanvas also supports the following env vars for backwards compatibility, b
 Interactive use
 ---------------
 
-The rendercanvas backends are designed to support interactive use. Firstly, this is
+The rendercanvasdawn backends are designed to support interactive use. Firstly, this is
 realized by automatically selecting the appropriate backend. Secondly, the
 ``loop.run()`` method (which normally enters the event-loop) does nothing in an
 interactive session.
 
 Many interactive environments have some sort of GUI support, allowing the repl
 to stay active (i.e. you can run new code), while the GUI windows is also alive.
-In rendercanvas we try to select the GUI that matches the current environment.
+In rendercanvasdawn we try to select the GUI that matches the current environment.
 
 In a notebook (e.g. jupyter) one of the notebook capable backends (``anywidget`` or ``jupyter``) is selected.
-When you are using ``%gui qt``, rendercanvas will honor that and use Qt instead.
+When you are using ``%gui qt``, rendercanvasdawn will honor that and use Qt instead.
 
 On ``jupyter console`` and ``qtconsole``, the kernel is the same as in ``jupyter notebook``,
 making it (about) impossible to tell that we cannot actually use
@@ -526,7 +526,7 @@ preferred. E.g on ``ptpython --asyncio``.
 On IPython (the old-school terminal app) it's advised to use ``%gui qt`` (or
 ``--gui qt``). It seems not possible to have a running asyncio loop here.
 
-On IDE's like Spyder or Pyzo, rendercanvas detects the integrated GUI, running on
+On IDE's like Spyder or Pyzo, rendercanvasdawn detects the integrated GUI, running on
 glfw if asyncio is enabled or Qt if a qt app is running.
 
 On an interactive session without GUI support, one must call ``loop.run()`` to make

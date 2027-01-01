@@ -20,8 +20,8 @@ import time
 import asyncio
 
 from PySide6 import QtWidgets, QtAsyncio
-from rendercanvas.qt import QRenderWidget
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.qt import QRenderWidget
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 def async_connect(signal, async_function):

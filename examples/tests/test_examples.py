@@ -10,7 +10,7 @@ from pathlib import Path
 import imageio.v2 as iio
 import numpy as np
 import pytest
-import wgpu
+import wgpudawn as wgpu
 
 
 ROOT = Path(__file__).parent.parent.parent  # repo root

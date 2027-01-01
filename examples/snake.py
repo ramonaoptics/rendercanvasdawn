@@ -9,7 +9,7 @@ from collections import deque
 
 import numpy as np
 
-from rendercanvas.auto import RenderCanvas, loop
+from rendercanvasdawn.auto import RenderCanvas, loop
 
 
 canvas = RenderCanvas(

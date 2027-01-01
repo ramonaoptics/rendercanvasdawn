@@ -6,7 +6,7 @@ import sys
 import subprocess
 from testutils import run_tests
 
-import rendercanvas
+import rendercanvasdawn
 import pytest
 
 
@@ -57,29 +57,29 @@ def get_loaded_modules(module_name, depth=1):
 
 
 def test_version_is_there():
-    assert rendercanvas.__version__
-    assert rendercanvas.version_info
+    assert rendercanvasdawn.__version__
+    assert rendercanvasdawn.version_info
 
 
 def test_namespace():
     # Yes
-    assert "BaseRenderCanvas" in dir(rendercanvas)
-    assert "BaseLoop" in dir(rendercanvas)
-    assert "EventType" in dir(rendercanvas)
+    assert "BaseRenderCanvas" in dir(rendercanvasdawn)
+    assert "BaseLoop" in dir(rendercanvasdawn)
+    assert "EventType" in dir(rendercanvasdawn)
 
     # No
-    assert "WrapperRenderCanvas" not in dir(rendercanvas)
-    assert "BaseCanvasGroup" not in dir(rendercanvas)
-    assert "Scheduler" not in dir(rendercanvas)
+    assert "WrapperRenderCanvas" not in dir(rendercanvasdawn)
+    assert "BaseCanvasGroup" not in dir(rendercanvasdawn)
+    assert "Scheduler" not in dir(rendercanvasdawn)
 
 
 @pytest.mark.skipif(sys.version_info < (3, 10), reason="Need py310+")
 def test_deps_plain_import():
-    modules = get_loaded_modules("rendercanvas", 1)
+    modules = get_loaded_modules("rendercanvasdawn", 1)
     modules.discard("sniffio")  # may be imported if available
     modules.discard("simplejpeg")  # imported if available
     modules.discard("cython_runtime")  # comes with simplejpeg
-    assert modules == {"rendercanvas", "numpy"}
+    assert modules == {"rendercanvasdawn", "numpy"}
     # Note, no wgpu
 
 
@@ -88,7 +88,7 @@ def test_deps_asyncio():
     # I like it that asyncio is only imported when actually being used.
     # Since its the default loop for some backends, it must lazy-import.
     # We can do this safely because asyncio is std.
-    modules = get_loaded_modules("rendercanvas.asyncio", 1)
+    modules = get_loaded_modules("rendercanvasdawn.asyncio", 1)
     assert "asyncio" not in modules
 
     # Check that we can indeed see an asyncio import (asyncio being std)
@@ -99,7 +99,7 @@ def test_deps_asyncio():
 @pytest.mark.skipif(sys.version_info < (3, 10), reason="Need py310+")
 def test_deps_trio():
     # For trio, I like that if the trio module is loaded, trio is imported, fail early.
-    modules = get_loaded_modules("rendercanvas.trio", 1)
+    modules = get_loaded_modules("rendercanvasdawn.trio", 1)
     assert "trio" in modules
 
 

@@ -10,8 +10,8 @@ import tempfile
 import webbrowser
 
 import imageio.v3 as iio
-from rendercanvas.offscreen import RenderCanvas
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.offscreen import RenderCanvas
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 canvas = RenderCanvas(size=(640, 480), pixel_ratio=2)

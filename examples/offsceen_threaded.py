@@ -20,9 +20,9 @@ stuff.
 import time
 import threading
 
-from rendercanvas.offscreen import RenderCanvas
+from rendercanvasdawn.offscreen import RenderCanvas
 
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 # create canvas

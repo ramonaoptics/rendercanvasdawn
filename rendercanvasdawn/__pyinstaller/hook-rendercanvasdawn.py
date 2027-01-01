@@ -8,7 +8,7 @@ datas = []
 binaries = []
 
 # Add modules that are safe to add, i.e. don't pull in dependencies that we don't want.
-hiddenimports += ["asyncio", "rendercanvas.async", "rendercanvas.offscreen"]
+hiddenimports += ["asyncio", "rendercanvasdawn.async", "rendercanvasdawn.offscreen"]
 
 # Since glfw does not have a hook like this, it does not include the glfw binary
 # when freezing. We can solve this with the code below. Makes the binary a bit
@@ -18,5 +18,5 @@ try:
 except ImportError:
     pass
 else:
-    hiddenimports += ["rendercanvas.glfw"]
+    hiddenimports += ["rendercanvasdawn.glfw"]
     binaries += collect_dynamic_libs("glfw")

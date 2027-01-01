@@ -4,12 +4,12 @@ Getting started
 Installation
 ------------
 
-You can install ``rendercanvas`` via pip (or most other Python package managers).
+You can install ``rendercanvasdawn`` via pip (or most other Python package managers).
 Python 3.10 or higher is required. Pypy is supported.
 
 .. code-block:: bash
 
-    pip install rendercanvas
+    pip install rendercanvasdawn
 
 
 Multiple backends are supported, including multiple GUI libraries, but none of these are installed by default. See :doc:`backends` for details.
@@ -18,17 +18,17 @@ We recommend also installing `GLFW <https://github.com/FlorianRhiem/pyGLFW>`_, s
 
 .. code-block:: bash
 
-    pip install rendercanvas glfw
+    pip install rendercanvasdawn glfw
 
 
 Creating a canvas
 -----------------
 
-In general, it's easiest to let ``rendercanvas`` select a backend automatically:
+In general, it's easiest to let ``rendercanvasdawn`` select a backend automatically:
 
 .. code-block:: py
 
-    from rendercanvas.auto import RenderCanvas, loop
+    from rendercanvasdawn.auto import RenderCanvas, loop
 
     canvas = RenderCanvas()
 
@@ -130,8 +130,8 @@ A render canvas can be used in a fully async setting using e.g. Asyncio or Trio,
 If you like callbacks, use ``loop.call_soon()`` and ``loop.call_later()`` for cancellable callbacks (that works the same, independent of the used backend).
 
 If you like async, use ``loop.add_task()`` to register a co-routine. Your toolbelt of async functions is limited to
-``sleep``  and ``Event`` from :doc:`rendercanvas.utils.asyncs <utils_asyncs>`. The good news
-is that code that uses it works on any rendercanvas backend. Rendercanvas implements its own micro async framework to support this.
+``sleep``  and ``Event`` from :doc:`rendercanvasdawn.utils.asyncs <utils_asyncs>`. The good news
+is that code that uses it works on any rendercanvasdawn backend. Rendercanvas implements its own micro async framework to support this.
 
 If you need more async features and/or your code always runs asyncio anyway, start your tasks via asyncio's ``create_task``. Same story for Trio.
 That way it's also clear that your code relies on a specific async framework.
@@ -143,9 +143,9 @@ as syntactic sugar for pieces of code chained with ``call_later`` (That's more o
 Freezing apps
 -------------
 
-In ``rendercanvas`` a PyInstaller-hook is provided to help simplify the freezing process. This hook requires
-PyInstaller version 4+. Our hook includes ``glfw`` when it is available, so code using ``rendercanvas.auto``
+In ``rendercanvasdawn`` a PyInstaller-hook is provided to help simplify the freezing process. This hook requires
+PyInstaller version 4+. Our hook includes ``glfw`` when it is available, so code using ``rendercanvasdawn.auto``
 should Just Work.
 
-Note that PyInstaller needs ``rendercanvas`` to be installed in `site-packages` for
+Note that PyInstaller needs ``rendercanvasdawn`` to be installed in `site-packages` for
 the hook to work (i.e. it seems not to work with a ``pip -e .`` dev install).

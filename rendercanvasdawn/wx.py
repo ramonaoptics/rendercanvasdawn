@@ -401,7 +401,7 @@ class WxRenderWidget(BaseRenderCanvas, wx.Window):
             cursor_object = wx.Cursor(cursor_flag)
             self.SetCursor(cursor_object)
 
-    # %% Turn wx events into rendercanvas events
+    # %% Turn wx events into rendercanvasdawn events
 
     def _on_resize(self, event: wx.SizeEvent):
         self._draw_lock = True
@@ -579,7 +579,7 @@ class WxRenderWidget(BaseRenderCanvas, wx.Window):
 
 
 class WxRenderFrame(wx.Frame):
-    """Stub class to identify that the frame is from rendercanvas."""
+    """Stub class to identify that the frame is from rendercanvasdawn."""
 
     pass
 

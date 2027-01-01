@@ -25,7 +25,7 @@ IS_PYODIDE = sys.platform == "emscripten"
 # %% Logging
 
 
-logger = logging.getLogger("rendercanvas")
+logger = logging.getLogger("rendercanvasdawn")
 logger.setLevel(logging.WARNING)
 
 

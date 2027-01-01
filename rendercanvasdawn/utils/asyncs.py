@@ -1,5 +1,5 @@
 """
-This module implements all async functionality that one can use in any ``rendercanvas`` backend.
+This module implements all async functionality that one can use in any ``rendercanvasdawn`` backend.
 Currently supported are ``sleep()`` and ``Event``.
 """
 
@@ -21,8 +21,8 @@ def detect_current_async_lib() -> str:
             libname = ob.__module__.partition(".")[0]
         except AttributeError:
             libname = "unknown"
-        if libname == "rendercanvas":
-            libname = "rendercanvas.utils.asyncadapter"
+        if libname == "rendercanvasdawn":
+            libname = "rendercanvasdawn.utils.asyncadapter"
         elif libname == "pyodide":
             libname = "asyncio"
         elif libname == "uvloop":
@@ -48,7 +48,7 @@ def detect_current_call_soon_threadsafe():
 
     # Super-fast path that works for loop objects that have call_soon_threadsafe()
     # and use sys.set_asyncgen_hooks() on a method of the same loop object.
-    # Works with asyncio, rendercanvas' asyncadapter, and also custom (direct) loops.
+    # Works with asyncio, rendercanvasdawn' asyncadapter, and also custom (direct) loops.
     try:
         return ob.__self__.call_soon_threadsafe
     except AttributeError:
@@ -86,24 +86,24 @@ def detect_current_call_soon_threadsafe():
 
 
 async def sleep(delay):
-    """Sleep using rendercanvas' own async mirco-framework."""
+    """Sleep using rendercanvasdawn' own async mirco-framework."""
     libname = detect_current_async_lib()
-    if not libname.startswith("rendercanvas"):
+    if not libname.startswith("rendercanvasdawn"):
         raise RuntimeError(
-            f"Trying to use ``rendercanvas.utils.asyncs.sleep()``, but the current async framework is {libname}!"
+            f"Trying to use ``rendercanvasdawn.utils.asyncs.sleep()``, but the current async framework is {libname}!"
         )
 
     await _sleep(delay)
 
 
 class Event:
-    """Event class for rendercanvas' own async micro-framework."""
+    """Event class for rendercanvasdawn' own async micro-framework."""
 
     def __new__(cls):
         libname = detect_current_async_lib()
-        if not libname.startswith("rendercanvas"):
+        if not libname.startswith("rendercanvasdawn"):
             raise RuntimeError(
-                f"Trying to use ``rendercanvas.utils.asyncs.Event()``, but the current async framework is {libname}!"
+                f"Trying to use ``rendercanvasdawn.utils.asyncs.Event()``, but the current async framework is {libname}!"
             )
         return _Event()
 

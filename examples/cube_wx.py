@@ -5,9 +5,9 @@ Cube wx
 Run a wgpu example on the wx backend.
 """
 
-from rendercanvas.wx import RenderCanvas, loop
+from rendercanvasdawn.wx import RenderCanvas, loop
 
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 canvas = RenderCanvas(

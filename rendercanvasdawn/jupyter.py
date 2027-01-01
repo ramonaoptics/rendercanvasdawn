@@ -25,7 +25,7 @@ class JupyterRenderCanvas(BaseRenderCanvas, RemoteFrameBuffer):
     _rc_canvas_group = JupyterCanvasGroup(loop)
 
     # Set jupyter_rfb bitmask to use the old-style events. Pygfx assumes these. We will solve this compat issue
-    # when we refactor rendercanvas event objects.
+    # when we refactor rendercanvasdawn event objects.
     # In the new events:(event_type -> type, time_stamp -> timestamp, pixel_ratio -> ratio
     _event_compatibility = 1
 
@@ -108,7 +108,7 @@ class JupyterRenderCanvas(BaseRenderCanvas, RemoteFrameBuffer):
     def _rc_set_cursor(self, cursor):
         self.cursor = cursor
 
-    # %% Turn jupyter_rfb events into rendercanvas events
+    # %% Turn jupyter_rfb events into rendercanvasdawn events
 
     def handle_event(self, event):
         event_type = event.get("event_type")
@@ -122,8 +122,8 @@ class JupyterRenderCanvas(BaseRenderCanvas, RemoteFrameBuffer):
             self._size_info.set_physical_size(pwidth, pheight, pixel_ratio)
             return
 
-        # Only submit events that rendercanvas knows. Otherwise, if new events are added
-        # to jupyter_rfb that rendercanvas does not (yet) know, rendercanvas will complain.
+        # Only submit events that rendercanvasdawn knows. Otherwise, if new events are added
+        # to jupyter_rfb that rendercanvasdawn does not (yet) know, rendercanvasdawn will complain.
         if event_type in valid_event_types:
             self.submit_event(event)
 

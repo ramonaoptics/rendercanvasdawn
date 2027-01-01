@@ -5,9 +5,9 @@ Cube raw loop
 Run a wgpu example on the glfw backend, and the raw loop.
 """
 
-from rendercanvas.glfw import RenderCanvas
-from rendercanvas.raw import loop
-from rendercanvas.utils.cube import setup_drawing_sync
+from rendercanvasdawn.glfw import RenderCanvas
+from rendercanvasdawn.raw import loop
+from rendercanvasdawn.utils.cube import setup_drawing_sync
 
 
 RenderCanvas.select_loop(loop)

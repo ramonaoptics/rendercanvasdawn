@@ -2,9 +2,9 @@
 Tests for the asyncio loop. We use the offscreem canvas to test it with.
 """
 
-from rendercanvas.base import BaseCanvasGroup
-from rendercanvas.asyncio import loop
-from rendercanvas.offscreen import RenderCanvas
+from rendercanvasdawn.base import BaseCanvasGroup
+from rendercanvasdawn.asyncio import loop
+from rendercanvasdawn.offscreen import RenderCanvas
 
 import pytest
 from testutils import run_tests
