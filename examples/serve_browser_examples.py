@@ -40,7 +40,7 @@ html_examples = [
 
 root = os.path.abspath(os.path.join(__file__, "..", ".."))
 
-short_version = ".".join(str(i) for i in rendercanvasdawn.version_info[:3])
+short_version = ".".join(str(i) for i in rendercanvasdawn.version_info[:4])
 wheel_name = f"rendercanvasdawn-{short_version}-py3-none-any.whl"
 
 
