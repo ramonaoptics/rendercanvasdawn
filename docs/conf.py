@@ -93,7 +93,7 @@ master_doc = "index"
 
 # -- Build wheel so Pyodide examples can use exactly this version of rendercanvasdawn -----------------------------------------------------
 
-short_version = ".".join(str(i) for i in rendercanvasdawn.version_info[:3])
+short_version = ".".join(str(i) for i in rendercanvasdawn.version_info[:4])
 wheel_name = f"rendercanvasdawn-{short_version}-py3-none-any.whl"
 
 # Build the wheel
